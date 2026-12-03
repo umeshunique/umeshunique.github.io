@@ -139,67 +139,58 @@
   });
 
 
-  /* ---------- Leo screen gallery ---------- */
+  /* ---------- Leo screen showcase ---------- */
   const gImg = $("#gImg");
+  const lb = $("#lightbox"), lbImg = $("#lbImg");
+  const openLb = (src, alt) => { if (!lb || !lb.showModal) return; lbImg.src = src; lbImg.alt = alt || ""; lb.showModal(); };
+  if (lb) {
+    $("#lbClose").addEventListener("click", () => lb.close());
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+  }
   if (gImg) {
     const screens = [
-      { g: "Design & query", src: "leo-table-designer.webp", w: 1600, h: 866, name: "Table Designer · ER relationships", eng: "pg",
-        text: "Design tables visually, link primary keys to foreign keys (1:N), mark NN / UQ / AI / IX, then generate DDL or switch to the ER diagram view." },
-      { src: "leo-sql-editor.webp", w: 1600, h: 496, name: "SQL Editor", eng: "my",
-        text: "Multi-tab editor with a schema browser that groups tables by relationship role: parent, child, master and orphan." },
-      { g: "Performance & health", src: "leo-performance.webp", w: 1600, h: 930, name: "Performance Tuning", eng: "my",
-        text: "DB load (AAS), queries/sec, rows read and buffer pool hit ratio from performance_schema, plus query optimizer, index tuning and deadlocks." },
-      { src: "leo-monitoring.webp", w: 1600, h: 930, name: "Monitoring & Alerts", eng: "my",
-        text: "Fleet health score, response time, throughput, connection usage and availability, with alerts and per-server health cards." },
-      { g: "Replication & HA", src: "leo-replication.webp", w: 1600, h: 930, name: "Replication · MySQL", eng: "my",
-        text: "GTID mode, binlog format and retention, replica lag, topology and a prioritised list of what to fix first." },
-      { src: "leo-pg-replication.webp", w: 1600, h: 930, name: "Replication · PostgreSQL", eng: "pg",
-        text: "The same screen on PostgreSQL: WAL archiving, replication slots, publications and subscriptions, and standby lag." },
-      { g: "Release & change", src: "leo-deploy.webp", w: 1600, h: 930, name: "CI/CD Deployment", eng: "my",
-        text: "Three-step schema deployment (target, scope & review, deploy) with dry run, parallel schemas and auto-rollback options." },
-      { src: "leo-rollback.webp", w: 1600, h: 622, name: "Rollback Script Generator", eng: "my",
-        text: "Paste a change set and get the matching undo script in reverse order, so every release can be reverted safely." },
-      { src: "leo-migration.webp", w: 1600, h: 930, name: "Database Migration", eng: "my",
-        text: "Copy schema, data and users from source to target with pre-checks, post-verification and environment presets." },
-      { g: "Backup", src: "leo-backup.webp", w: 1600, h: 574, name: "Backup", eng: "my",
-        text: "Parallel backups with thread control, free-space check and RDS-safe, per-table consistent locking." }
+      { src: "leo-monitoring.webp", tab: "Monitoring", name: "Monitoring & Alerts.", eng: "my",
+        text: "Fleet health score, response time, throughput, connection usage and availability, with alerts and per-server health." },
+      { src: "leo-performance.webp", tab: "Performance", name: "Performance Tuning.", eng: "my",
+        text: "DB load (AAS), queries/sec, rows read and buffer pool hit ratio from performance_schema, with query and index optimizers." },
+      { src: "leo-replication.webp", tab: "Replication", name: "Replication & HA on MySQL.", eng: "my",
+        text: "GTID, binlog format and retention, replica lag, topology and a prioritised list of what to fix first." },
+      { src: "leo-pg-replication.webp", tab: "Replication", name: "Replication & HA on PostgreSQL.", eng: "pg",
+        text: "The same screen on PostgreSQL: WAL archiving, replication slots, publications, subscriptions and standby lag." },
+      { src: "leo-deploy.webp", tab: "CI/CD deploy", name: "Run Deployment.", eng: "my",
+        text: "Three-step schema deployment with approval gates: dry run, parallel schemas, incremental or full redeploy, auto-rollback." },
+      { src: "leo-migration.webp", tab: "Migration", name: "Database Migration.", eng: "my",
+        text: "Copy schema, data and users from source to target with pre-checks, post-verification and environment presets." }
     ];
     const ENG = { my: "MySQL", pg: "PostgreSQL" };
-    const list = $(".g-list");
-    const tabs = [];
-    screens.forEach((s, i) => {
-      if (s.g) { const h = document.createElement("div"); h.className = "g-group"; h.textContent = s.g; list.appendChild(h); }
+    const tabsWrap = $(".sc-tabs");
+    const tabs = screens.map((s, i) => {
       const b = document.createElement("button");
-      b.type = "button"; b.className = "g-tab"; b.setAttribute("role", "tab"); b.dataset.i = i;
-      b.innerHTML = "<span>" + s.name.replace(" · ER relationships", "").replace("Replication · ", "Replication · ") + "</span><span class=\"tag " + s.eng + "\">" + (s.eng === "pg" ? "PG" : "MySQL") + "</span>";
+      b.type = "button"; b.className = "g-tab"; b.setAttribute("role", "tab");
+      b.innerHTML = s.tab + ' <span class="tag">' + (s.eng === "pg" ? "PG" : "MySQL") + "</span>";
       b.addEventListener("click", () => show(i));
-      list.appendChild(b); tabs.push(b);
+      tabsWrap.appendChild(b); return b;
     });
-    const title = $("#gTitle"), eng = $("#gEngine"), nm = $("#gName"), tx = $("#gText"), count = $("#gCount");
+    // warm the cache so switching is instant
+    window.addEventListener("load", () => screens.forEach((s) => { const im = new Image(); im.src = s.src; }));
+    const eng = $("#gEngine"), nm = $("#gName"), tx = $("#gText");
     let cur = 0;
     function show(i, first) {
       cur = (i + screens.length) % screens.length;
       const s = screens[cur];
-      const apply = () => {
-        gImg.src = s.src; gImg.width = s.w; gImg.height = s.h;
-        gImg.alt = "Leo " + s.name + " screen on " + ENG[s.eng];
-        gImg.classList.remove("fading");
-      };
-      if (first) apply();
-      else { gImg.classList.add("fading"); const pre = new Image(); pre.onload = apply; pre.onerror = apply; pre.src = s.src; }
-      title.textContent = "leo — " + s.name.split(" · ")[0];
+      const apply = () => { gImg.src = s.src; gImg.alt = "Leo " + s.name.replace(/\.$/, "") + " screen"; gImg.classList.remove("fading"); };
+      if (first) apply(); else { gImg.classList.add("fading"); setTimeout(apply, 160); }
       eng.textContent = ENG[s.eng]; eng.className = "eng-badge " + s.eng;
       nm.textContent = s.name; tx.textContent = s.text;
-      count.textContent = String(cur + 1).padStart(2, "0") + " / " + String(screens.length).padStart(2, "0");
       tabs.forEach((t, k) => { t.classList.toggle("active", k === cur); t.setAttribute("aria-selected", String(k === cur)); });
-      if (!first && window.innerWidth <= 1024) tabs[cur].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      if (!first) tabs[cur].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
     }
     show(0, true);
     $("#gPrev").addEventListener("click", () => show(cur - 1));
     $("#gNext").addEventListener("click", () => show(cur + 1));
     $("#leo-screens").addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); show(cur + 1); }
-      if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); show(cur - 1); }
+      if (e.key === "ArrowRight") show(cur + 1);
+      if (e.key === "ArrowLeft") show(cur - 1);
     });
     let sx = null;
     gImg.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
@@ -207,13 +198,12 @@
       if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
       if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
     });
-    const lb = $("#lightbox"), lbImg = $("#lbImg");
-    const open = () => { lbImg.src = gImg.src; lbImg.alt = gImg.alt; if (lb.showModal) lb.showModal(); };
-    gImg.addEventListener("click", open);
-    $("#gZoom").addEventListener("click", open);
-    $("#lbClose").addEventListener("click", () => lb.close());
-    lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+    gImg.addEventListener("click", () => openLb(gImg.src, gImg.alt));
+    $("#gZoom").addEventListener("click", () => openLb(gImg.src, gImg.alt));
   }
+  $$(".tile[data-full]").forEach((t) => t.addEventListener("click", () => {
+    const im = $("img", t); openLb(t.dataset.full, im ? im.alt : "");
+  }));
 
   /* ---------- Footer year ---------- */
   const year = $("#year");

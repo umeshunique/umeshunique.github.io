@@ -7,7 +7,7 @@
   <meta name="description" content="Umesh Kumar Vangari — Senior Database Administrator in Hyderabad, India with 4.6+ years of experience in PostgreSQL and MySQL administration, production support, backup and recovery, and performance tuning on AWS.">
   <meta name="keywords" content="Database Administrator, DBA, PostgreSQL, MySQL, AWS RDS, AWS EC2, Hyderabad, Umesh Kumar Vangari">
   <meta name="author" content="Umesh Kumar Vangari">
-  <meta name="theme-color" content="#0a0f1c">
+  <meta name="theme-color" content="#06090a">
   <link rel="canonical" href="https://umeshunique.github.io/">
 
   <!-- Open Graph / social -->
@@ -317,63 +317,85 @@
         <h3 class="sub-head reveal"><span class="badge badge-personal">Personal Project</span> Designed and built independently, outside professional work</h3>
 
         <article class="leo reveal" id="leo">
-          <div class="leo-intro">
+          <header class="leo-head">
             <div class="leo-copy">
               <div class="feature-title">
                 <h3>Leo</h3>
-                <span class="pill-wip">Self-hosted · runs locally</span>
+                <span class="pill-wip">self-hosted DBA workbench</span>
               </div>
-              <p class="project-sub">One DBA workbench for MySQL <em>and</em> PostgreSQL</p>
+              <p class="leo-tagline">One application to run MySQL <span>and</span> PostgreSQL day to day.</p>
               <p class="feature-desc">
-                Leo brings everyday DBA work into one application: query, model, tune, monitor, replicate, migrate, deploy and roll back.
-                Switch the engine at the top of the screen and every tool adapts to that engine's own internals.
+                I built Leo to put the work I do as a DBA in one place: write SQL, model tables, tune performance, watch health,
+                manage replication, back up, migrate, deploy schema changes and roll them back. Pick the engine at the top and
+                every screen switches to that engine's own internals.
               </p>
-              <ul class="chips chips-sm"><li>14 modules</li><li>110 tools</li><li>React + TypeScript</li><li>MySQL</li><li>PostgreSQL</li><li>AWS RDS</li></ul>
             </div>
-            <figure class="engine-switch">
-              <img src="leo-engines.webp" alt="Leo engine switcher listing MySQL and PostgreSQL" width="640" height="250" loading="lazy" decoding="async">
-              <figcaption>One switch, two engines</figcaption>
+            <dl class="leo-stats">
+              <div><dt>14</dt><dd>modules</dd></div>
+              <div><dt>110</dt><dd>tools</dd></div>
+              <div><dt>2</dt><dd>engines</dd></div>
+            </dl>
+          </header>
+
+          <div class="showcase" id="leo-screens">
+            <div class="sc-tabs" role="tablist" aria-label="Leo screens"></div>
+            <figure class="sc-window">
+              <div class="sc-frame">
+                <img id="gImg" src="leo-monitoring.webp" alt="Leo Monitoring and Alerts dashboard" width="1600" height="1039" decoding="async">
+                <button class="g-zoom" id="gZoom" type="button" aria-label="View screenshot full size"><svg class="ic"><use href="#i-expand"/></svg></button>
+              </div>
+              <figcaption class="sc-cap">
+                <span class="eng-badge" id="gEngine"></span>
+                <p><strong id="gName"></strong> <span id="gText"></span></p>
+                <span class="sc-arrows">
+                  <button class="g-nav" id="gPrev" type="button" aria-label="Previous screen"><svg class="ic"><use href="#i-arrow"/></svg></button>
+                  <button class="g-nav" id="gNext" type="button" aria-label="Next screen"><svg class="ic"><use href="#i-arrow"/></svg></button>
+                </span>
+              </figcaption>
             </figure>
           </div>
 
-          <div class="engines">
-            <div class="engine-col">
-              <h4><span class="eng-dot my"></span> On MySQL, Leo works with</h4>
-              <ul><li>GTID &amp; binary log replication</li><li>performance_schema metrics</li><li>mydumper / myloader parallel backups</li><li>InnoDB Cluster, failover &amp; DR</li></ul>
+          <div class="bento">
+            <figure class="tile tile-er" data-full="leo-table-designer.webp">
+              <img src="leo-table-designer.webp" alt="Leo Table Designer with customers, orders, order_items, products and payments linked by 1:N relationships" width="1400" height="1024" loading="lazy" decoding="async">
+              <figcaption><span class="eng-badge pg">PostgreSQL</span><strong>Table relationships</strong> Design tables, link primary keys to foreign keys (1:N), then generate DDL or view the ER diagram.</figcaption>
+            </figure>
+            <figure class="tile tile-engine">
+              <img src="leo-engines.webp" alt="Leo engine switcher listing MySQL and PostgreSQL" width="640" height="205" loading="lazy" decoding="async">
+              <figcaption><strong>One switch, two engines</strong> The same workflow, aware of each engine's internals.</figcaption>
+            </figure>
+            <div class="tile tile-compare">
+              <div class="engine-col"><h4><span class="eng-dot my"></span>MySQL</h4>
+                <ul><li>GTID &amp; binlog replication</li><li>performance_schema</li><li>mydumper / myloader</li><li>InnoDB Cluster &amp; failover</li></ul></div>
+              <div class="engine-col"><h4><span class="eng-dot pg"></span>PostgreSQL</h4>
+                <ul><li>WAL streaming &amp; archiving</li><li>Replication slots</li><li>Publications &amp; subscriptions</li><li>Logical replication, pglogical</li></ul></div>
             </div>
-            <div class="engine-col">
-              <h4><span class="eng-dot pg"></span> On PostgreSQL, Leo works with</h4>
-              <ul><li>WAL streaming &amp; archiving</li><li>Replication slots</li><li>Publications, subscriptions &amp; pglogical</li><li>Logical replication &amp; standby lag</li></ul>
-            </div>
+            <figure class="tile tile-rollback" data-full="leo-rollback.webp">
+              <img src="leo-rollback.webp" alt="Leo Rollback Script Generator turning a release change set into its undo script" width="1600" height="431" loading="lazy" decoding="async">
+              <figcaption><span class="eng-badge my">MySQL</span><strong>Rollback script generator</strong> Every release change set gets its undo script, in reverse order.</figcaption>
+            </figure>
           </div>
 
-          <div class="gallery" id="leo-screens">
-            <div class="g-list" role="tablist" aria-label="Leo screens" aria-orientation="vertical"></div>
-            <div class="g-main">
-              <figure class="g-stage">
-                <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-                  <span class="term-title" id="gTitle">leo</span>
-                  <span class="eng-badge" id="gEngine"></span>
-                  <button class="g-zoom" id="gZoom" type="button" aria-label="View screenshot full size"><svg class="ic"><use href="#i-expand"/></svg></button></div>
-                <div class="g-frame">
-                  <img id="gImg" src="leo-table-designer.webp" alt="" width="1600" height="866" decoding="async">
-                </div>
-              </figure>
-              <div class="g-caption">
-                <div class="g-count" id="gCount">01 / 10</div>
-                <div><h4 id="gName"></h4><p id="gText"></p></div>
-                <div class="g-arrows">
-                  <button class="g-nav" id="gPrev" type="button" aria-label="Previous screen"><svg class="ic"><use href="#i-arrow"/></svg></button>
-                  <button class="g-nav" id="gNext" type="button" aria-label="Next screen"><svg class="ic"><use href="#i-arrow"/></svg></button>
-                </div>
-              </div>
-            </div>
+          <div class="modules">
+            <h4>What's inside</h4>
+            <ul>
+              <li><b>SQL Workspace</b> SQL editor, query builder, notebooks, batch &amp; shell script runners, formatter</li>
+              <li><b>Schema &amp; Objects</b> Table designer, index manager, partitions, sharding, dependency tracker, documenter</li>
+              <li><b>Data</b> Data editor, pivot reports, data masking &amp; PII discovery, test data, data quality, ETL</li>
+              <li><b>Performance</b> Tuning, slow query log analyzer, execution plans, connection pooling, table maintenance</li>
+              <li><b>Monitoring &amp; Incidents</b> Alerts, SLOs &amp; uptime, incident console, postmortems, maintenance windows</li>
+              <li><b>Backup &amp; Restore</b> Parallel backups, schedules, verification, PITR, binlog viewer</li>
+              <li><b>Replication &amp; Infra</b> HA &amp; DR, replicas, AWS RDS &amp; Aurora, Terraform / CloudFormation, Ansible</li>
+              <li><b>Compare &amp; Sync</b> Schema &amp; data compare, drift detection, sync wizard, change scripts</li>
+              <li><b>Release &amp; Deploy</b> Git pull requests, deployments with approvals, history, rollback scripts</li>
+              <li><b>Access &amp; Security</b> Access control, team users &amp; roles, audit log</li>
+            </ul>
           </div>
         </article>
         <p class="note reveal">Screens captured from Leo running on local MySQL and PostgreSQL test servers. Sample schema and SQL are for demonstration.</p>
         <dialog class="lightbox" id="lightbox" aria-label="Screenshot full size">
           <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
-          <img id="lbImg" src="" alt="">
+          <img id="lbImg" alt="">
         </dialog>
       </div>
     </section>
