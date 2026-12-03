@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
 
   <script type="application/ld+json">
   {
@@ -489,11 +489,6 @@
               every screen switches to that engine's own internals.
             </p>
           </div>
-          <dl class="leo-stats">
-            <div><dt>14</dt><dd>modules</dd></div>
-            <div><dt>110</dt><dd>tools</dd></div>
-            <div><dt>2</dt><dd>engines</dd></div>
-          </dl>
         </header>
 
         <div class="showcase reveal" id="leo-screens" tabindex="-1">
@@ -552,20 +547,14 @@
                   <ul><li>WAL streaming &amp; archiving</li><li>Replication slots</li><li>Publications &amp; subscriptions</li><li>Logical replication, pglogical</li></ul></div>
               </div>
             </div>
-              <div class="tile modules modules-tile reveal">
-                <h4>What's inside · 14 modules</h4>
-                <ul>
-                  <li>SQL Workspace</li>
-                  <li>Schema &amp; Objects</li>
-                  <li>Data</li>
-                  <li>Performance</li>
-                  <li>Monitoring &amp; Incidents</li>
-                  <li>Backup &amp; Restore</li>
-                  <li>Replication &amp; Infra</li>
-                  <li>Compare &amp; Sync</li>
-                  <li>Release &amp; Deploy</li>
-                  <li>Access &amp; Security</li>
-                </ul>
+              <div class="tile modules-tile metrics-tile reveal">
+                <h4>Leo by the numbers</h4>
+                <dl class="leo-metrics">
+                  <div><dt data-count="14">14</dt><dd>Modules</dd></div>
+                  <div><dt data-count="110">110</dt><dd>DBA tools</dd></div>
+                  <div><dt data-count="2">2</dt><dd>Database engines</dd></div>
+                  <div><dt data-count="11">11</dt><dd>Everyday DBA workflows</dd></div>
+                </dl>
               </div>
           </div>
           <figure class="tile tile-rollback reveal" data-full="leo-rollback.webp">
@@ -645,6 +634,6 @@
   <button class="to-top" id="toTop" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="main.js?v=14" defer></script>
+  <script src="main.js?v=15" defer></script>
 </body>
 </html>
