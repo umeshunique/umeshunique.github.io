@@ -179,27 +179,31 @@
   let stop = () => {};
   if (gImg) {
     const screens = [
-      { src: "leo-monitoring.webp", tab: "Monitoring", path: "monitoring", name: "Monitoring & Alerts", eng: "my",
+      { src: "leo-monitoring.webp", tab: "Monitoring", path: "monitoring", name: "Monitoring & Alerts", eng: "my", anim: "monitoring",
         text: "A fleet-level health view: one score, the vital signs behind it, and the alerts that need a human.",
         points: ["Fleet health score with healthy, warning and critical counts", "Avg response time, throughput, peak connection usage and 24h availability", "Per-server cards with connection usage and cache hit rate"],
         skills: ["CloudWatch-style alerting", "Connection management", "SLOs & uptime"] },
-      { src: "leo-performance.webp", tab: "Performance", path: "performance", name: "Performance Tuning", eng: "my",
+      { src: "leo-performance.webp", tab: "Performance", path: "performance", name: "Performance Tuning", eng: "my", anim: "performance",
         text: "Where slow queries get found and fixed, straight from the engine's own instrumentation.",
         points: ["DB load as average active sessions (AAS)", "Queries/sec, rows read and buffer pool hit ratio from performance_schema", "Query and index optimizers that suggest the fix"],
         skills: ["performance_schema", "EXPLAIN plans", "Index tuning", "Slow query log"] },
-      { src: "leo-replication.webp", tab: "Replication", path: "replication/mysql", name: "Replication & HA on MySQL", eng: "my",
-        text: "Replication health at a glance, with a prioritised list of what to fix first.",
-        points: ["GTID mode, binlog format and retention", "Replica lag and topology", "Prioritised findings so the riskiest gap is fixed first"],
+      { src: "leo-replication.webp", tab: "Replication", path: "replication/mysql", name: "Replication & HA on MySQL", eng: "my", anim: "point-in-time",
+        text: "MySQL replication health: a scored verdict, binlog retention and topology, with a prioritised list of what to fix first.",
+        points: ["Replication score with GTID mode, binlog format and binlog retention", "Replica lag from performance_schema, and the replication topology", "Prioritised findings, like a single point of failure, fixed first"],
         skills: ["GTID / binlog", "Read replicas", "Failover & DR"] },
-      { src: "leo-pg-replication.webp", tab: "Replication", path: "replication/postgres", name: "Replication & HA on PostgreSQL", eng: "pg",
-        text: "The same screen on PostgreSQL, switched to PostgreSQL's own internals.",
-        points: ["WAL archiving status", "Replication slots, publications and subscriptions", "Standby lag per replica"],
-        skills: ["WAL & replication slots", "Logical replication", "Streaming replication"] },
-      { src: "leo-deploy.webp", tab: "CI/CD deploy", path: "release/deploy", name: "Run Deployment", eng: "my",
+      { src: "leo-pg-logical.webp", tab: "Logical replication", path: "replication/postgres/logical", name: "Logical Replication on PostgreSQL", eng: "pg", anim: "ha-failover",
+        text: "A PostgreSQL-only view: what this database publishes, what it subscribes to, and which tables would break a logical copy.",
+        points: ["Publications this database sends and subscriptions it receives", "Enable / disable a subscription with the exact ALTER SUBSCRIPTION shown before it runs", "Tables without a primary key, with the REPLICA IDENTITY fix explained"],
+        skills: ["Publications & subscriptions", "Logical slots", "REPLICA IDENTITY", "Zero-downtime upgrades"] },
+      { src: "leo-sql-editor.webp", tab: "SQL editor", path: "sql/query-1", name: "SQL Editor with live output", eng: "pg", anim: "query-tuning",
+        text: "A schema audit run against PostgreSQL: biggest tables, index weight and tables missing a primary key, returned in 434 ms.",
+        points: ["Catalog query over pg_class, pg_index, pg_attribute and pg_constraint", "Result grid with timing, row count, filter and export", "Schema browser that classifies tables as parent, child, master or orphan"],
+        skills: ["PostgreSQL catalogs", "Index sizing", "Schema review", "PL/pgSQL"] },
+      { src: "leo-deploy.webp", tab: "CI/CD deploy", path: "release/deploy", name: "Run Deployment", eng: "my", anim: "deploy",
         text: "Schema releases the way I run them at work: gated, repeatable and reversible.",
         points: ["Three steps: target, scope & review, live progress", "Dry run, incremental or full redeploy, parallel schemas", "Approval gates and auto-rollback on failure"],
         skills: ["Database CI/CD", "Versioned migrations", "Automated rollback"] },
-      { src: "leo-migration.webp", tab: "Migration", path: "migration", name: "Database Migration", eng: "my",
+      { src: "leo-migration.webp", tab: "Migration", path: "migration", name: "Database Migration", eng: "my", anim: "migration",
         text: "Move schema, data and users between servers without guesswork.",
         points: ["Source to target copy of schema, data and users", "Pre-checks before anything moves", "Post-migration verification and environment presets"],
         skills: ["Cutover planning", "Data validation", "Zero data loss"] }
@@ -222,7 +226,7 @@
     });
     window.addEventListener("load", () => screens.forEach((s) => { const im = new Image(); im.src = s.src; }));
     const eng = $("#gEngine"), nm = $("#gName"), tx = $("#gText"), pts = $("#gPoints"), sk = $("#gSkills"),
-          cnt = $("#gCount"), url = $("#gUrl"), prog = $("#gProg"), play = $("#gPlay");
+          cnt = $("#gCount"), url = $("#gUrl"), prog = $("#gProg"), play = $("#gPlay"), gAnim = $("#gAnim");
     let cur = 0;
     const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
     function show(i, first) {
@@ -236,6 +240,7 @@
       sk.innerHTML = s.skills.map((p) => "<li>" + esc(p) + "</li>").join("");
       cnt.textContent = (cur + 1) + " / " + screens.length;
       url.textContent = "leo.local/" + s.path;
+      if (gAnim && s.anim) gAnim.src = "anim/" + s.anim + ".svg";
       tabs.forEach((t, k) => { t.classList.toggle("active", k === cur); t.setAttribute("aria-selected", String(k === cur)); });
       ths.forEach((t, k) => t.classList.toggle("active", k === cur));
       if (!first) tabs[cur].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
@@ -287,6 +292,57 @@
   $$(".tile[data-full]").forEach((t) => t.addEventListener("click", () => {
     const im = $("img", t); openLb(t.dataset.full, im ? im.alt : "");
   }));
+
+  /* ---------- "In action" animated carousel (Leo sign-in illustrations) ---------- */
+  const actImg = $("#actImg");
+  if (actImg) {
+    const slides = [
+      ["deploy", "Ship schema changes safely", "Promote Local → Dev → QA with reviewed, repeatable deployments."],
+      ["backup", "Back up and restore with confidence", "Scheduled snapshots, verification and point-in-time recovery."],
+      ["performance", "Find slow queries before users do", "Live performance, locks, index health and slow-log analysis."],
+      ["security", "Control who can touch what", "Users, roles, grants and a full audit trail across servers."],
+      ["compare", "Compare and sync any two databases", "See schema and data differences and generate the sync script."],
+      ["ha-failover", "Stay online when a server fails", "Replication, automatic failover, RPO and RTO for MySQL and PostgreSQL."],
+      ["query-tuning", "Tune queries with EXPLAIN", "Spot full scans, add the right index and prove the speed-up."],
+      ["point-in-time", "Recover to the exact second", "Replay binlogs and WAL to undo a bad change without losing the rest."],
+      ["vacuum", "Keep PostgreSQL lean", "Track dead tuples, tune autovacuum and stop transaction ID wraparound."],
+      ["monitoring", "Know before your users do", "Health scores, live metrics and alerts across every server."],
+      ["migration", "Move between MySQL and PostgreSQL", "Map types, copy rows and verify counts before cutover."]
+    ];
+    const list = $("#actList"), title = $("#actTitle"), text = $("#actText"), count = $("#actCount"), bar = $("#actProg");
+    const items = slides.map((sl, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = '<button type="button"><span>' + String(i + 1).padStart(2, "0") + "</span>" + sl[1] + "</button>";
+      li.firstChild.addEventListener("click", () => { go(i); actPlay = false; restart(); });
+      list.appendChild(li); return li;
+    });
+    let ai = 0, actPlay = !reduce, actTimer = null, actOff = true;
+    const ADUR = 5200;
+    function restart() {
+      clearTimeout(actTimer);
+      bar.style.transition = "none"; bar.style.width = "0";
+      if (!actPlay || actOff) return;
+      void bar.offsetWidth;
+      bar.style.transition = "width " + ADUR + "ms linear"; bar.style.width = "100%";
+      actTimer = setTimeout(() => go(ai + 1), ADUR);
+    }
+    function go(i) {
+      ai = (i + slides.length) % slides.length;
+      const sl = slides[ai];
+      actImg.classList.add("fading");
+      setTimeout(() => { actImg.src = "anim/" + sl[0] + ".svg"; actImg.classList.remove("fading"); }, 180);
+      title.textContent = sl[1]; text.textContent = sl[2];
+      count.textContent = String(ai + 1).padStart(2, "0") + " / " + slides.length;
+      items.forEach((li, k) => li.classList.toggle("active", k === ai));
+      restart();
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((en) => { actOff = !en[0].isIntersecting; restart(); }, { threshold: 0.3 }).observe($("#act"));
+    } else actOff = false;
+    $(".act-stage").addEventListener("mouseenter", () => { actOff = true; restart(); });
+    $(".act-stage").addEventListener("mouseleave", () => { actOff = false; restart(); });
+    go(0);
+  }
 
   /* ---------- Footer year ---------- */
   const year = $("#year");

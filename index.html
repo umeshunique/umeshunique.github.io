@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 
   <script type="application/ld+json">
   {
@@ -131,10 +131,10 @@
         <!-- Rectangular portrait card -->
         <div class="hero-visual reveal">
           <figure class="photo-card">
-            <picture>
+            <div class="photo-img"><picture>
               <source srcset="umesh-profile.webp" type="image/webp">
               <img src="umesh-profile.jpg" alt="Portrait of Umesh Kumar Vangari" width="640" height="640" fetchpriority="high">
-            </picture>
+            </picture></div>
             <figcaption class="photo-cap">
               <span class="pc-name">Umesh Kumar Vangari</span>
               <span class="pc-role">Lead Database Administrator &amp; Technical Project Lead</span>
@@ -153,10 +153,26 @@
     <!-- ================= IMPACT STRIP ================= -->
     <section class="impact" aria-label="Key achievements">
       <div class="container impact-grid">
-        <div class="kpi reveal"><span class="kpi-num"><span data-count="70">70</span>%</span><span class="kpi-lbl">less deployment effort</span><span class="kpi-sub">Database CI/CD framework built from scratch, automated rollback</span></div>
-        <div class="kpi reveal"><span class="kpi-num">up to <span data-count="75">75</span>%</span><span class="kpi-lbl">lower query latency</span><span class="kpi-sub">200+ stored procedures and queries on 100M+ row tables</span></div>
-        <div class="kpi reveal"><span class="kpi-num"><span data-count="60">60</span>%</span><span class="kpi-lbl">faster recovery</span><span class="kpi-sub">RTO under 30 min, RPO under 1 hr with PITR and backup validation</span></div>
-        <div class="kpi reveal"><span class="kpi-num"><span data-count="8">8</span></span><span class="kpi-lbl">enterprise SaaS products</span><span class="kpi-sub">Designed and supported, from construction ERP to HRMS and payroll</span></div>
+        <div class="kpi reveal">
+          <span class="kpi-num"><span data-count="70">70</span>%</span><span class="kpi-lbl">less deployment effort</span>
+          <div class="bars" aria-hidden="true"><div class="bar"><i style="--w:100%"></i><em>Manual</em></div><div class="bar good"><i style="--w:30%"></i><em>CI/CD</em></div></div>
+          <span class="kpi-sub">Database CI/CD framework built from scratch, automated rollback</span>
+        </div>
+        <div class="kpi reveal">
+          <span class="kpi-num">up to <span data-count="75">75</span>%</span><span class="kpi-lbl">lower query latency</span>
+          <div class="bars" aria-hidden="true"><div class="bar"><i style="--w:100%"></i><em>Before</em></div><div class="bar good"><i style="--w:25%"></i><em>Tuned</em></div></div>
+          <span class="kpi-sub">200+ stored procedures and queries on 100M+ row tables</span>
+        </div>
+        <div class="kpi reveal">
+          <span class="kpi-num"><span data-count="60">60</span>%</span><span class="kpi-lbl">faster recovery</span>
+          <div class="bars" aria-hidden="true"><div class="bar"><i style="--w:100%"></i><em>Hours</em></div><div class="bar good"><i style="--w:40%"></i><em>&lt;30 min</em></div></div>
+          <span class="kpi-sub">RTO under 30 min, RPO under 1 hr with PITR and backup validation</span>
+        </div>
+        <div class="kpi reveal">
+          <span class="kpi-num"><span data-count="8">8</span></span><span class="kpi-lbl">enterprise SaaS products</span>
+          <div class="dots8" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="kpi-sub">Designed and supported, from construction ERP to HRMS and payroll</span>
+        </div>
       </div>
     </section>
 
@@ -185,9 +201,9 @@
               with the judgment staying mine.
             </p>
             <div class="about-stats">
-              <div class="stat-card"><span class="stat-num">200+</span><span class="stat-label">procedures &amp; queries tuned</span></div>
-              <div class="stat-card"><span class="stat-num">100M+</span><span class="stat-label">row tables kept fast</span></div>
-              <div class="stat-card"><span class="stat-num">40+</span><span class="stat-label">ER diagrams &amp; data models</span></div>
+              <div class="stat-card"><span class="stat-num"><span data-count="200">200</span>+</span><span class="stat-label">procedures &amp; queries tuned</span></div>
+              <div class="stat-card"><span class="stat-num"><span data-count="100">100</span>M+</span><span class="stat-label">row tables kept fast</span></div>
+              <div class="stat-card"><span class="stat-num"><span data-count="40">40</span>+</span><span class="stat-label">ER diagrams &amp; data models</span></div>
               <div class="stat-card"><span class="stat-num">0</span><span class="stat-label">release incidents since CI/CD</span></div>
             </div>
           </div>
@@ -223,11 +239,34 @@
       </div>
     </section>
 
+    <!-- ================= IN ACTION (animated, from Leo's sign-in screen) ================= -->
+    <section class="section section-tight" id="action">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag">02 · In action</span>
+          <h2 class="section-title">The DBA work I do, animated</h2>
+          <p class="section-sub">Eleven everyday jobs, as they play on the sign-in screen of Leo, my DBA workbench.</p>
+        </header>
+        <div class="act reveal" id="act">
+          <div class="act-stage">
+            <img id="actImg" src="anim/deploy.svg" alt="" width="1600" height="1000">
+            <div class="act-cap">
+              <span class="act-count" id="actCount">01 / 11</span>
+              <h3 id="actTitle">Ship schema changes safely</h3>
+              <p id="actText">Promote Local → Dev → QA with reviewed, repeatable deployments.</p>
+            </div>
+            <div class="act-prog"><span id="actProg"></span></div>
+          </div>
+          <ol class="act-list" id="actList" aria-label="Topics"></ol>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= SKILLS ================= -->
     <section class="section section-alt" id="skills">
       <div class="container">
         <header class="section-head reveal">
-          <span class="section-tag">02 · Skills</span>
+          <span class="section-tag">03 · Skills</span>
           <h2 class="section-title">Technical Skills</h2>
           <p class="section-sub">What I run in production every day, and what I have built and failover-tested in my own lab.</p>
         </header>
@@ -317,7 +356,7 @@
     <section class="section" id="experience">
       <div class="container">
         <header class="section-head reveal">
-          <span class="section-tag">03 · Experience</span>
+          <span class="section-tag">04 · Experience</span>
           <h2 class="section-title">Professional Experience</h2>
         </header>
 
@@ -387,7 +426,7 @@
     <section class="section section-alt" id="projects">
       <div class="container">
         <header class="section-head reveal">
-          <span class="section-tag">04 · Projects</span>
+          <span class="section-tag">05 · Projects</span>
           <h2 class="section-title">Products I designed and run</h2>
           <p class="section-sub">Enterprise SaaS products at Voltuswave where I owned the database, from the first ER diagram to production.</p>
         </header>
@@ -441,7 +480,7 @@
       <div class="container container-wide">
         <header class="leo-head reveal">
           <div class="leo-copy">
-            <span class="section-tag">05 · Personal project</span>
+            <span class="section-tag">06 · Personal project</span>
             <div class="feature-title">
               <h2 class="section-title">Leo</h2>
               <span class="pill-wip">self-hosted DBA workbench</span>
@@ -474,7 +513,7 @@
             <aside class="sc-info" aria-live="polite">
               <div class="sc-info-top">
                 <span class="eng-badge" id="gEngine"></span>
-                <span class="sc-count" id="gCount">1 / 6</span>
+                <span class="sc-count" id="gCount">1 / 7</span>
               </div>
               <h3 id="gName"></h3>
               <p id="gText"></p>
@@ -482,6 +521,7 @@
               <ul class="sc-points" id="gPoints"></ul>
               <h4>DBA skills behind it</h4>
               <ul class="chips chips-sm" id="gSkills"></ul>
+              <figure class="sc-anim"><img id="gAnim" src="anim/monitoring.svg" alt="" loading="lazy"><figcaption>How it works</figcaption></figure>
               <div class="sc-controls">
                 <button class="g-nav" id="gPrev" type="button" aria-label="Previous screen"><svg class="ic"><use href="#i-arrow"/></svg></button>
                 <button class="g-nav" id="gPlay" type="button" aria-label="Pause slideshow"><svg class="ic"><use href="#i-pause"/></svg></button>
@@ -497,15 +537,23 @@
             <img src="leo-table-designer.webp" alt="Leo Table Designer with customers, orders, order_items, products and payments linked by 1:N relationships" width="1400" height="1024" decoding="async">
             <figcaption><span class="eng-badge pg">PostgreSQL</span><strong>Table relationships &amp; ER designer</strong> Design tables, link primary keys to foreign keys (1:N), then generate the DDL or view the ER diagram. The same modeling habits behind my 40+ production ER diagrams.</figcaption>
           </figure>
-          <figure class="tile tile-engine reveal">
-            <img src="leo-engines.webp" alt="Leo engine switcher listing MySQL and PostgreSQL" width="640" height="205" decoding="async">
-            <figcaption><strong>One switch, two engines</strong> The same workflow, aware of each engine's internals.</figcaption>
-          </figure>
-          <div class="tile tile-compare reveal">
-            <div class="engine-col"><h4><span class="eng-dot my"></span>MySQL</h4>
-              <ul><li>GTID &amp; binlog replication</li><li>performance_schema</li><li>mydumper / myloader</li><li>InnoDB Cluster &amp; failover</li></ul></div>
-            <div class="engine-col"><h4><span class="eng-dot pg"></span>PostgreSQL</h4>
-              <ul><li>WAL streaming &amp; archiving</li><li>Replication slots</li><li>Publications &amp; subscriptions</li><li>Logical replication, pglogical</li></ul></div>
+          <div class="bento-col">
+            <figure class="tile tile-anim reveal">
+              <img src="anim/compare.svg" alt="Animated schema compare between DEV and PROD databases" loading="lazy">
+              <figcaption><strong>Compare &amp; sync, animated</strong> Schema and data differences become a reviewed sync script.</figcaption>
+            </figure>
+            <div class="tile tile-engines reveal">
+              <div class="te-head">
+                <img src="leo-engines.webp" alt="Leo engine switcher listing MySQL and PostgreSQL" width="640" height="205" loading="lazy" decoding="async">
+                <div><strong>One switch, two engines</strong><span>Same workflow, each engine's own internals.</span></div>
+              </div>
+              <div class="tile-compare">
+                <div class="engine-col"><h4><span class="eng-dot my"></span>MySQL</h4>
+                  <ul><li>GTID &amp; binlog replication</li><li>performance_schema</li><li>mydumper / myloader</li><li>InnoDB Cluster &amp; failover</li></ul></div>
+                <div class="engine-col"><h4><span class="eng-dot pg"></span>PostgreSQL</h4>
+                  <ul><li>WAL streaming &amp; archiving</li><li>Replication slots</li><li>Publications &amp; subscriptions</li><li>Logical replication, pglogical</li></ul></div>
+              </div>
+            </div>
           </div>
           <figure class="tile tile-rollback reveal" data-full="leo-rollback.webp">
             <img src="leo-rollback.webp" alt="Leo Rollback Script Generator turning a release change set into its undo script" width="1600" height="431" decoding="async">
@@ -540,7 +588,7 @@
     <section class="section section-alt" id="contact">
       <div class="container">
         <header class="section-head center reveal">
-          <span class="section-tag">06 · Contact</span>
+          <span class="section-tag">07 · Contact</span>
           <h2 class="section-title">Let's Work Together</h2>
           <p class="section-sub">Hiring a Lead DBA, PostgreSQL / MySQL DBA or cloud database engineer? I'd be glad to talk.</p>
         </header>
@@ -592,6 +640,6 @@
   <button class="to-top" id="toTop" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="main.js?v=3" defer></script>
+  <script src="main.js?v=4" defer></script>
 </body>
 </html>
