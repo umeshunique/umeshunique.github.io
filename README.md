@@ -1,6 +1,6 @@
 # Umesh Kumar Vangari — Portfolio
 
-Personal portfolio for **Umesh Kumar Vangari**, Senior Database Administrator (PostgreSQL · MySQL · AWS).
+Personal portfolio for **Umesh Kumar Vangari**, Lead Database Administrator (PostgreSQL · MySQL · AWS Aurora & RDS · Database CI/CD).
 Live site: **https://umeshunique.github.io/**
 
 Plain HTML, CSS and JavaScript — no build step, no dependencies.
@@ -10,8 +10,8 @@ index.html                       # All page content
 404.html                         # Custom "not found" page
 style.css                        # Theme, layout, responsive rules
 main.js                          # Menu, scroll spy, animations, resume + copy-email
-favicon.svg, umesh-profile.*, leo-modules.*   # Images
-Umesh_Kumar_Vangari_Resume.pdf   # <- ADD YOUR RESUME HERE
+favicon.svg, umesh-profile.*, leo-*.webp      # Images and Leo screenshots
+Umesh_Kumar_Vangari_Resume.pdf   # Resume (header links back to https://umeshunique.github.io)
 robots.txt, sitemap.xml, .nojekyll
 ```
 
