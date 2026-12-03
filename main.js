@@ -186,34 +186,42 @@
   }
   let stop = () => {};
   if (gImg) {
+    // hs: highlight boxes on the screenshot, in % of the image [x, y, w, h, short label]; one per point
     const screens = [
-      { src: "leo-monitoring.webp", tab: "Monitoring", path: "monitoring", name: "Monitoring & Alerts", eng: "my", anim: "monitoring",
+      { src: "leo-monitoring.webp", tab: "Monitoring", path: "monitoring", name: "Monitoring & Alerts", eng: "my",
         text: "A fleet-level health view: one score, the vital signs behind it, and the alerts that need a human.",
-        points: ["Fleet health score with healthy, warning and critical counts", "Avg response time, throughput, peak connection usage and 24h availability", "Per-server cards with connection usage and cache hit rate"],
+        points: ["Fleet health score with healthy, warning and critical counts, plus open alerts", "Avg response time, throughput, peak connection usage and 24h availability", "Per-server cards with connection usage and cache hit rate"],
+        hs: [[2, 28, 95, 13, "One health score for the whole fleet"], [1, 43.5, 73.5, 21, "Vital signs with live sparklines"], [1, 80, 48, 19.5, "Each server: connections & cache hit"]],
         skills: ["CloudWatch-style alerting", "Connection management", "SLOs & uptime"] },
-      { src: "leo-performance.webp", tab: "Performance", path: "performance", name: "Performance Tuning", eng: "my", anim: "performance",
+      { src: "leo-performance.webp", tab: "Performance", path: "performance", name: "Performance Tuning", eng: "my",
         text: "Where slow queries get found and fixed, straight from the engine's own instrumentation.",
-        points: ["DB load as average active sessions (AAS)", "Queries/sec, rows read and buffer pool hit ratio from performance_schema", "Query and index optimizers that suggest the fix"],
+        points: ["DB load as average active sessions (AAS), lock waits and deadlocks", "Queries/sec, rows read and buffer pool hit ratio from performance_schema", "Query, index and object optimizers that suggest the fix"],
+        hs: [[2, 28, 95, 12.5, "DB load now, lock waits, deadlocks"], [1, 43.5, 73.5, 21, "Metrics from performance_schema"], [1, 67.5, 51, 8, "Optimizers that suggest the fix"]],
         skills: ["performance_schema", "EXPLAIN plans", "Index tuning", "Slow query log"] },
-      { src: "leo-replication.webp", tab: "Replication", path: "replication/mysql", name: "Replication & HA on MySQL", eng: "my", anim: "point-in-time",
+      { src: "leo-replication.webp", tab: "Replication", path: "replication/mysql", name: "Replication & HA on MySQL", eng: "my",
         text: "MySQL replication health: a scored verdict, binlog retention and topology, with a prioritised list of what to fix first.",
-        points: ["Replication score with GTID mode, binlog format and binlog retention", "Replica lag from performance_schema, and the replication topology", "Prioritised findings, like a single point of failure, fixed first"],
+        points: ["Replication score with a plain-English verdict, replicas, broken links and errant GTIDs", "Replication topology: this server and every replica attached to it", "Prioritised findings, like a single point of failure, fixed first"],
+        hs: [[2, 29.5, 95.5, 13, "Replication score and verdict"], [2, 66, 55.5, 22.5, "Live replication topology"], [58, 66, 39.5, 15, "What to fix first"]],
         skills: ["GTID / binlog", "Read replicas", "Failover & DR"] },
-      { src: "leo-pg-logical.webp", tab: "Logical replication", path: "replication/postgres/logical", name: "Logical Replication on PostgreSQL", eng: "pg", anim: "ha-failover",
+      { src: "leo-pg-logical.webp", tab: "Logical replication", path: "replication/postgres/logical", name: "Logical Replication on PostgreSQL", eng: "pg",
         text: "A PostgreSQL-only view: what this database publishes, what it subscribes to, and which tables would break a logical copy.",
-        points: ["Publications this database sends and subscriptions it receives", "Enable / disable a subscription with the exact ALTER SUBSCRIPTION shown before it runs", "Tables without a primary key, with the REPLICA IDENTITY fix explained"],
+        points: ["Publications this database sends to other servers", "Subscriptions it receives, enabled or disabled with the exact ALTER SUBSCRIPTION shown first", "Tables without a primary key, with the REPLICA IDENTITY fix explained"],
+        hs: [[2, 43, 31.5, 43.5, "Publications it sends"], [34, 43, 31.5, 41, "Subscriptions, with the SQL shown"], [66, 43, 32, 56, "Tables that would break a copy"]],
         skills: ["Publications & subscriptions", "Logical slots", "REPLICA IDENTITY", "Zero-downtime upgrades"] },
-      { src: "leo-sql-editor.webp", tab: "SQL editor", path: "sql/query-1", name: "SQL Editor with live output", eng: "pg", anim: "query-tuning",
+      { src: "leo-sql-editor.webp", tab: "SQL editor", path: "sql/query-1", name: "SQL Editor with live output", eng: "pg",
         text: "A schema audit run against PostgreSQL: biggest tables, index weight and tables missing a primary key, returned in 434 ms.",
         points: ["Catalog query over pg_class, pg_index, pg_attribute and pg_constraint", "Result grid with timing, row count, filter and export", "Schema browser that classifies tables as parent, child, master or orphan"],
+        hs: [[27, 18.5, 72.5, 30.5, "Schema-audit SQL on the catalogs"], [27, 49.5, 60, 50, "Results in 434 ms"], [0.5, 14, 26, 33, "Tables grouped by role"]],
         skills: ["PostgreSQL catalogs", "Index sizing", "Schema review", "PL/pgSQL"] },
-      { src: "leo-deploy.webp", tab: "CI/CD deploy", path: "release/deploy", name: "Run Deployment", eng: "my", anim: "deploy",
+      { src: "leo-deploy.webp", tab: "CI/CD deploy", path: "release/deploy", name: "Run Deployment", eng: "my",
         text: "Schema releases the way I run them at work: gated, repeatable and reversible.",
-        points: ["Three steps: target, scope & review, live progress", "Dry run, incremental or full redeploy, parallel schemas", "Approval gates and auto-rollback on failure"],
+        points: ["Three steps: target, scope & review, then live progress", "Pick where to deploy, merge from an upstream environment, test DB first", "Dry run, full redeploy, auto-rollback and parallel schemas"],
+        hs: [[1.5, 26, 97, 10.5, "Target → review → deploy"], [1.5, 40, 75.5, 49, "Where to deploy"], [78.5, 40, 20, 40, "Dry run, rollback, parallelism"]],
         skills: ["Database CI/CD", "Versioned migrations", "Automated rollback"] },
-      { src: "leo-migration.webp", tab: "Migration", path: "migration", name: "Database Migration", eng: "my", anim: "migration",
+      { src: "leo-migration.webp", tab: "Migration", path: "migration", name: "Database Migration", eng: "my",
         text: "Move schema, data and users between servers without guesswork.",
-        points: ["Source to target copy of schema, data and users", "Pre-checks before anything moves", "Post-migration verification and environment presets"],
+        points: ["Pick source and target: environment, server and database, or a quick preset", "Choose the scope: schema, data, users and permissions", "Pre-check before anything moves, row-count verification after"],
+        hs: [[2, 20, 96.5, 22, "Source → target"], [2, 44.5, 96.5, 11, "What to copy"], [2, 58, 96.5, 21.5, "Checks before and after"]],
         skills: ["Cutover planning", "Data validation", "Zero data loss"] }
     ];
     const ENG = { my: "MySQL", pg: "PostgreSQL" };
@@ -234,49 +242,77 @@
     });
     window.addEventListener("load", () => screens.forEach((s) => { const im = new Image(); im.src = s.src; }));
     const eng = $("#gEngine"), nm = $("#gName"), tx = $("#gText"), pts = $("#gPoints"), sk = $("#gSkills"),
-          cnt = $("#gCount"), url = $("#gUrl"), prog = $("#gProg"), play = $("#gPlay"), gAnim = $("#gAnim");
-    let cur = 0;
+          cnt = $("#gCount"), url = $("#gUrl"), prog = $("#gProg"), play = $("#gPlay"),
+          zoomWrap = $("#gZoomWrap"), hsBox = $("#hsBox"), hsNum = $("#hsNum"), hsTip = $("#hsTip");
+    let cur = 0, step = 0;
     const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+    /* move the highlight (and a gentle zoom) to one area of the screenshot */
+    function spot(k) {
+      const s = screens[cur], h = s.hs[k];
+      if (!h) return;
+      step = k;
+      const [x, y, w, hh, label] = h;
+      hsBox.style.left = x + "%"; hsBox.style.top = y + "%"; hsBox.style.width = w + "%"; hsBox.style.height = hh + "%";
+      hsNum.textContent = k + 1;
+      hsBox.classList.remove("pulse"); void hsBox.offsetWidth; hsBox.classList.add("pulse");
+      const scale = reduce ? 1 : (w > 70 ? 1.03 : w > 45 ? 1.07 : 1.12);
+      zoomWrap.style.transformOrigin = (x + w / 2) + "% " + (y + hh / 2) + "%";
+      zoomWrap.style.transform = "scale(" + scale + ")";
+      // callout sits under the box, or above it when the box is low on the screen
+      hsTip.innerHTML = '<b>' + (k + 1) + "</b>" + esc(label);
+      hsTip.classList.toggle("above", y + hh > 78);
+      const cx = Math.min(Math.max(x + w / 2, 18), 82);
+      hsTip.style.left = cx + "%";
+      hsTip.style.top = (y + hh > 78 ? y : y + hh) + "%";
+      hsTip.classList.remove("show"); void hsTip.offsetWidth; hsTip.classList.add("show");
+      $$("li", pts).forEach((li, i) => li.classList.toggle("on", i === k));
+    }
     function show(i, first) {
       cur = (i + screens.length) % screens.length;
       const s = screens[cur];
-      const apply = () => { gImg.src = s.src; gImg.alt = "Leo " + s.name + " screen"; gImg.classList.remove("fading"); };
-      if (first) apply(); else { gImg.classList.add("fading"); setTimeout(apply, 160); }
+      const apply = () => { gImg.src = s.src; gImg.alt = "Leo " + s.name + " screen"; gImg.classList.remove("fading"); hsBox.parentElement.classList.remove("fading"); spot(0); };
       eng.textContent = ENG[s.eng]; eng.className = "eng-badge " + s.eng;
       nm.textContent = s.name; tx.textContent = s.text;
-      pts.innerHTML = s.points.map((p) => "<li>" + esc(p) + "</li>").join("");
+      pts.innerHTML = s.points.map((p, k) => '<li><button type="button"><span class="pt-n">' + (k + 1) + "</span>" + esc(p) + "</button></li>").join("");
+      $$("button", pts).forEach((b, k) => b.addEventListener("click", () => { stop(); spot(k); }));
       sk.innerHTML = s.skills.map((p) => "<li>" + esc(p) + "</li>").join("");
       cnt.textContent = (cur + 1) + " / " + screens.length;
       url.textContent = "leo.local/" + s.path;
-      if (gAnim && s.anim) gAnim.src = "anim/" + s.anim + ".svg";
+      zoomWrap.style.transform = "scale(1)";
+      if (first) apply(); else { gImg.classList.add("fading"); hsBox.parentElement.classList.add("fading"); hsTip.classList.remove("show"); setTimeout(apply, 220); }
       tabs.forEach((t, k) => { t.classList.toggle("active", k === cur); t.setAttribute("aria-selected", String(k === cur)); });
       ths.forEach((t, k) => t.classList.toggle("active", k === cur));
       if (!first) tabs[cur].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      step = 0;
       restartBar();
     }
-    /* autoplay with a progress bar; pauses on hover, focus or any manual choice */
-    const DUR = 6500;
-    let playing = !reduce, timer = null, hover = false, offscreen = false;
+    /* autoplay: walk through each highlight, then the next screen; pauses off-screen or on any manual choice */
+    const STEP = 3000;
+    let playing = !reduce, timer = null, offscreen = false;
     function restartBar() {
       clearTimeout(timer);
       prog.style.transition = "none"; prog.style.width = "0";
-      if (!playing || hover || offscreen) return;
+      if (!playing || offscreen) return;
+      const n = screens[cur].hs.length, left = (n - step) * STEP;
       void prog.offsetWidth;
-      prog.style.transition = "width " + DUR + "ms linear"; prog.style.width = "100%";
-      timer = setTimeout(() => show(cur + 1), DUR);
+      prog.style.width = (step / n * 100) + "%"; void prog.offsetWidth;
+      prog.style.transition = "width " + left + "ms linear"; prog.style.width = "100%";
+      const tick = () => {
+        if (step + 1 < n) { spot(step + 1); timer = setTimeout(tick, STEP); }
+        else show(cur + 1);
+      };
+      timer = setTimeout(tick, STEP);
     }
     function setPlay(on) {
       playing = on;
       play.innerHTML = '<svg class="ic"><use href="#i-' + (on ? "pause" : "play") + '"/></svg>';
-      play.setAttribute("aria-label", on ? "Pause slideshow" : "Play slideshow");
+      play.setAttribute("aria-label", on ? "Pause tour" : "Play tour");
       restartBar();
     }
     stop = () => setPlay(false);
     play.addEventListener("click", () => setPlay(!playing));
     const stage = $(".sc-stage");
-    stage.addEventListener("mouseenter", () => { hover = true; restartBar(); });
-    stage.addEventListener("mouseleave", () => { hover = false; restartBar(); });
-    // only run while the showcase is on screen
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((en) => { offscreen = !en[0].isIntersecting; restartBar(); }, { threshold: 0.25 }).observe(stage);
     }
