@@ -893,3 +893,11 @@ img, video { max-width: 100%; }
 .act-cap p { font-size: 0.92rem; }
 .act-list { max-height: calc(100vh - 110px); overflow-y: auto; }
 @media (max-width: 1024px) { .act-stage { max-width: 100%; } .act-list { max-height: none; } }
+/* modules: headings only */
+.modules-tile ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.modules-tile li { padding: 8px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 600; color: var(--text); }
+.modules-tile { display: flex; flex-direction: column; justify-content: center; }
+.modules-tile { justify-content: flex-start; }
+.modules-tile ul { flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; gap: 10px; }
+.modules-tile li { display: flex; align-items: center; gap: 10px; border-radius: 12px; padding: 10px 14px; font-size: 0.92rem; }
+.modules-tile li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(46,232,138,.6); flex: none; }
