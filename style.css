@@ -805,3 +805,13 @@ img, video { max-width: 100%; }
 @media (max-width: 1024px) { .hero-visual { max-width: 400px; } }
 @media (max-width: 640px) { .hero-visual { max-width: 340px; width: 100%; } }
 .photo-card .photo-img img { transform: scale(1.03); }
+/* v6 logo: full name */
+.logo-text { display: grid; line-height: 1.15; }
+.logo-name { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+.logo-sub { font-family: var(--mono); font-size: 0.68rem; font-weight: 500; color: var(--accent); letter-spacing: 0.02em; }
+@media (max-width: 1100px) and (min-width: 861px) { .logo-sub { display: none; } .nav-link { padding: 8px 10px; } }
+.logo-name { white-space: nowrap; }
+@media (max-width: 1100px) and (min-width: 861px) {
+  .nav-menu li:nth-child(1), .nav-menu li:nth-child(6) { display: none; }
+  .nav-cta-item { margin-left: 4px; }
+}
