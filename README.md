@@ -23,7 +23,7 @@ Save your resume PDF as exactly:
 Umesh_Kumar_Vangari_Resume.pdf
 ```
 
-All four "Resume / Download Resume" buttons point to that file. If it's missing, the site shows a polite
+The "Download Resume" button points to that file. If it's missing, the site shows a polite
 "please email me" message instead of a broken link. To use a different filename, search-and-replace
 `Umesh_Kumar_Vangari_Resume.pdf` in `index.html`.
 

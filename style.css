@@ -820,37 +820,6 @@ img, video { max-width: 100%; }
   .nav-menu li:nth-child(1), .nav-menu li:nth-child(6) { display: none; }
   .nav-cta-item { margin-left: 4px; }
 }
-
-/* ---------- Tab-wise pages ---------- */
-.tabbed [data-page]:not(.page-on) { display: none; }
-.tabbed [data-page].page-on { animation: pageIn 0.35s var(--ease); }
-@keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.tabbed main { min-height: calc(100vh - 120px); }
-.pager { display: none; }
-.tabbed .pager {
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
-  margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--border);
-}
-.pager-btn {
-  display: flex; flex-direction: column; gap: 4px; padding: 14px 20px; border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); text-decoration: none;
-  transition: border-color .2s, transform .2s, color .2s; max-width: 260px;
-}
-.pager-btn span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dim); font-family: var(--mono); }
-.pager-btn b { font-weight: 600; }
-.pager-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-.pager-btn.prev { justify-self: start; }
-.pager-btn.next { justify-self: end; text-align: right; }
-.pager-dots { display: flex; gap: 8px; }
-.pager-dots a { width: 8px; height: 8px; border-radius: 50%; background: var(--border-strong); transition: background .2s, width .2s; }
-.pager-dots a.on { width: 22px; border-radius: 6px; background: var(--accent); }
-.pager-dots a:hover { background: var(--accent-2); }
-.hero .pager, .impact .pager { margin-top: 40px; }
-@media (max-width: 640px) {
-  .tabbed .pager { grid-template-columns: 1fr 1fr; }
-  .pager-dots { grid-column: 1 / -1; grid-row: 1; justify-content: center; }
-  .pager-btn { padding: 12px 14px; }
-}
-@media (prefers-reduced-motion: reduce) { .tabbed [data-page].page-on { animation: none; } }
-.tabbed .page-first:not(.hero) { padding-top: calc(var(--header-h) + 48px); }
-@media (max-width: 640px) { .tabbed .page-first:not(.hero) { padding-top: calc(var(--header-h) + 28px); } }
+/* Name in the header appears only after the big hero heading scrolls away (no duplicate on screen) */
+.js-name .logo-name { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .3s var(--ease), opacity .3s var(--ease); }
+.js-name .header.show-name .logo-name { max-height: 1.4em; opacity: 1; }

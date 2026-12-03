@@ -35,6 +35,14 @@
     if (menu.classList.contains("open") && !menu.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
   });
 
+  /* ---------- Header name shows only once the hero heading is off screen ---------- */
+  const heroTitle = $(".hero-title");
+  if (heroTitle && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-name");
+    new IntersectionObserver((en) => header.classList.toggle("show-name", !en[0].isIntersecting),
+      { rootMargin: "-" + (header.offsetHeight || 72) + "px 0px 0px 0px" }).observe(heroTitle);
+  }
+
   /* ---------- Header + back-to-top on scroll ---------- */
   function onScroll() {
     const y = window.scrollY;
@@ -45,69 +53,20 @@
   onScroll();
   toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
-  /* ---------- Tab-wise pages (one section group at a time) ---------- */
+  /* ---------- Active nav link (scroll spy) ---------- */
   const links = $$(".nav-link");
-  const pageSecs = $$("[data-page]");
-  const order = [];
-  pageSecs.forEach((s) => { if (!order.includes(s.dataset.page)) order.push(s.dataset.page); });
-  const labelOf = (pg) => { const l = links.find((x) => x.getAttribute("href") === "#" + pg); return l ? l.textContent.trim() : pg; };
-  // which page owns a given id (e.g. #action lives on the About page)
-  const pageFor = (id) => { const el = id && document.getElementById(id); const sec = el && el.closest("[data-page]"); return sec ? sec.dataset.page : null; };
-
-  // prev / next pager at the end of every page
-  order.forEach((pg, i) => {
-    const secs = pageSecs.filter((s) => s.dataset.page === pg);
-    const last = secs[secs.length - 1];
-    secs[0].classList.add("page-first");
-    const nav = document.createElement("nav");
-    nav.className = "pager container"; nav.setAttribute("aria-label", "Page navigation");
-    const prev = order[i - 1], next = order[i + 1];
-    nav.innerHTML =
-      (prev ? '<a class="pager-btn prev" href="#' + prev + '"><span>Previous</span><b>&larr; ' + labelOf(prev) + "</b></a>" : "<span></span>") +
-      '<span class="pager-dots">' + order.map((o) => '<a href="#' + o + '" class="' + (o === pg ? "on" : "") + '" aria-label="' + labelOf(o) + '"></a>').join("") + "</span>" +
-      (next ? '<a class="pager-btn next" href="#' + next + '"><span>Next</span><b>' + labelOf(next) + " &rarr;</b></a>" : "<span></span>");
-    last.appendChild(nav);
-  });
-
-  let current = null;
-  function showPage(pg, targetId, push) {
-    if (!order.includes(pg)) pg = order[0];
-    const changed = pg !== current;
-    current = pg;
-    pageSecs.forEach((s) => s.classList.toggle("page-on", s.dataset.page === pg));
-    links.forEach((l) => {
-      const on = l.getAttribute("href") === "#" + pg;
-      l.classList.toggle("active", on);
-      if (on) l.setAttribute("aria-current", "page"); else l.removeAttribute("aria-current");
-    });
-    // reveal everything on the new page right away
-    pageSecs.filter((s) => s.dataset.page === pg).forEach((s) => $$(".reveal", s).forEach((el) => el.classList.add("visible")));
-    const hash = "#" + (targetId || pg);
-    if (push && location.hash !== hash) history.pushState(null, "", hash);
-    const target = targetId && targetId !== pg ? document.getElementById(targetId) : null;
-    if (target) target.scrollIntoView({ behavior: changed ? "auto" : "smooth" });
-    else window.scrollTo({ top: 0, behavior: changed ? "auto" : "smooth" });
-    window.dispatchEvent(new Event("scroll"));
-  }
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
-    const id = a.getAttribute("href").slice(1);
-    const pg = pageFor(id);
-    if (!pg) return;
-    e.preventDefault();
-    showPage(pg, id, true);
-  });
-  window.addEventListener("popstate", () => { const id = location.hash.slice(1); showPage(pageFor(id) || order[0], id, false); });
-  // keyboard: Alt + arrow keys move between pages
-  document.addEventListener("keydown", (e) => {
-    if (!e.altKey || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
-    const i = order.indexOf(current) + (e.key === "ArrowRight" ? 1 : -1);
-    if (order[i]) { e.preventDefault(); showPage(order[i], null, true); }
-  });
-  { const id = location.hash.slice(1); showPage(pageFor(id) || order[0], id || null, false); }
-
+  const sections = links.map((l) => $(l.getAttribute("href"))).filter(Boolean);
   if ("IntersectionObserver" in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = "#" + entry.target.id;
+          links.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === id));
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach((s) => spy.observe(s));
+
     /* ---------- Reveal on scroll ---------- */
     const revealer = new IntersectionObserver((entries, obs) => {
       entries.forEach((entry) => {
