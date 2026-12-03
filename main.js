@@ -143,51 +143,72 @@
   const gImg = $("#gImg");
   if (gImg) {
     const screens = [
-      ["leo-sql-editor.webp", "SQL Editor", "Multi-tab SQL editor with schema browser, table relationship groups (parent, child, master, orphan), formatting and row limits.", "Leo SQL Editor with a query listing the largest tables"],
-      ["leo-performance.webp", "Performance Tuning", "Live DB load (AAS), queries/sec, rows read and buffer pool hit ratio from performance_schema, plus query optimizer, index tuning and deadlock views.", "Leo Performance Tuning dashboard"],
-      ["leo-monitoring.webp", "Monitoring & Alerts", "Fleet health score, response time, throughput, connection usage and availability, with alerts, alarms and per-server health cards.", "Leo Monitoring and Alerts dashboard"],
-      ["leo-replication.webp", "Replication & HA", "Replication health score, replica lag, GTID and binlog status, topology view, and guided fixes, with failover and DR tabs.", "Leo Replication and High Availability screen"],
-      ["leo-deploy.webp", "CI/CD Deployment", "Step-by-step schema deployment: choose target, review scope, then deploy, with dry run, parallel schemas and auto-rollback options.", "Leo Run Deployment wizard"],
-      ["leo-rollback.webp", "Rollback Scripts", "Generates the matching undo script for a change set, e.g. ADD COLUMN becomes DROP COLUMN, in reverse order.", "Leo Rollback Script Generator with sample SQL and generated rollback"],
-      ["leo-migration.webp", "Database Migration", "Copy schema, data and users from a source to a target database, with pre-checks, post-verification and environment presets.", "Leo Database Migration screen"],
-      ["leo-backup.webp", "Backup", "Parallel backups with thread control, destination and free-space checks, and RDS-safe locking.", "Leo Backup screen"]
+      { g: "Design & query", src: "leo-table-designer.webp", w: 1600, h: 866, name: "Table Designer · ER relationships", eng: "pg",
+        text: "Design tables visually, link primary keys to foreign keys (1:N), mark NN / UQ / AI / IX, then generate DDL or switch to the ER diagram view." },
+      { src: "leo-sql-editor.webp", w: 1600, h: 496, name: "SQL Editor", eng: "my",
+        text: "Multi-tab editor with a schema browser that groups tables by relationship role: parent, child, master and orphan." },
+      { g: "Performance & health", src: "leo-performance.webp", w: 1600, h: 930, name: "Performance Tuning", eng: "my",
+        text: "DB load (AAS), queries/sec, rows read and buffer pool hit ratio from performance_schema, plus query optimizer, index tuning and deadlocks." },
+      { src: "leo-monitoring.webp", w: 1600, h: 930, name: "Monitoring & Alerts", eng: "my",
+        text: "Fleet health score, response time, throughput, connection usage and availability, with alerts and per-server health cards." },
+      { g: "Replication & HA", src: "leo-replication.webp", w: 1600, h: 930, name: "Replication · MySQL", eng: "my",
+        text: "GTID mode, binlog format and retention, replica lag, topology and a prioritised list of what to fix first." },
+      { src: "leo-pg-replication.webp", w: 1600, h: 930, name: "Replication · PostgreSQL", eng: "pg",
+        text: "The same screen on PostgreSQL: WAL archiving, replication slots, publications and subscriptions, and standby lag." },
+      { g: "Release & change", src: "leo-deploy.webp", w: 1600, h: 930, name: "CI/CD Deployment", eng: "my",
+        text: "Three-step schema deployment (target, scope & review, deploy) with dry run, parallel schemas and auto-rollback options." },
+      { src: "leo-rollback.webp", w: 1600, h: 622, name: "Rollback Script Generator", eng: "my",
+        text: "Paste a change set and get the matching undo script in reverse order, so every release can be reverted safely." },
+      { src: "leo-migration.webp", w: 1600, h: 930, name: "Database Migration", eng: "my",
+        text: "Copy schema, data and users from source to target with pre-checks, post-verification and environment presets." },
+      { g: "Backup", src: "leo-backup.webp", w: 1600, h: 574, name: "Backup", eng: "my",
+        text: "Parallel backups with thread control, free-space check and RDS-safe, per-table consistent locking." }
     ];
-    const tabs = $$(".g-tab"), cap = $("#gCap"), title = $("#gTitle");
-    // preload neighbours lazily after first view
+    const ENG = { my: "MySQL", pg: "PostgreSQL" };
+    const list = $(".g-list");
+    const tabs = [];
+    screens.forEach((s, i) => {
+      if (s.g) { const h = document.createElement("div"); h.className = "g-group"; h.textContent = s.g; list.appendChild(h); }
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "g-tab"; b.setAttribute("role", "tab"); b.dataset.i = i;
+      b.innerHTML = "<span>" + s.name.replace(" · ER relationships", "").replace("Replication · ", "Replication · ") + "</span><span class=\"tag " + s.eng + "\">" + (s.eng === "pg" ? "PG" : "MySQL") + "</span>";
+      b.addEventListener("click", () => show(i));
+      list.appendChild(b); tabs.push(b);
+    });
+    const title = $("#gTitle"), eng = $("#gEngine"), nm = $("#gName"), tx = $("#gText"), count = $("#gCount");
     let cur = 0;
-    function show(i) {
+    function show(i, first) {
       cur = (i + screens.length) % screens.length;
-      const [src, name, text, alt] = screens[cur];
-      gImg.classList.add("fading");
-      const pre = new Image();
-      pre.onload = () => { gImg.src = src; gImg.alt = alt; gImg.classList.remove("fading"); };
-      pre.src = src;
-      title.textContent = "leo — " + name;
-      cap.innerHTML = "<strong>" + name + ".</strong> " + text;
+      const s = screens[cur];
+      const apply = () => {
+        gImg.src = s.src; gImg.width = s.w; gImg.height = s.h;
+        gImg.alt = "Leo " + s.name + " screen on " + ENG[s.eng];
+        gImg.classList.remove("fading");
+      };
+      if (first) apply();
+      else { gImg.classList.add("fading"); const pre = new Image(); pre.onload = apply; pre.onerror = apply; pre.src = s.src; }
+      title.textContent = "leo — " + s.name.split(" · ")[0];
+      eng.textContent = ENG[s.eng]; eng.className = "eng-badge " + s.eng;
+      nm.textContent = s.name; tx.textContent = s.text;
+      count.textContent = String(cur + 1).padStart(2, "0") + " / " + String(screens.length).padStart(2, "0");
       tabs.forEach((t, k) => { t.classList.toggle("active", k === cur); t.setAttribute("aria-selected", String(k === cur)); });
-      tabs[cur].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+      if (!first && window.innerWidth <= 1024) tabs[cur].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
     }
-    cap.innerHTML = "<strong>" + screens[0][1] + ".</strong> " + screens[0][2];
-    tabs.forEach((t) => t.addEventListener("click", () => show(+t.dataset.i)));
+    show(0, true);
     $("#gPrev").addEventListener("click", () => show(cur - 1));
     $("#gNext").addEventListener("click", () => show(cur + 1));
     $("#leo-screens").addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") show(cur + 1);
-      if (e.key === "ArrowLeft") show(cur - 1);
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); show(cur + 1); }
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); show(cur - 1); }
     });
-    // swipe on touch
     let sx = null;
     gImg.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
     gImg.addEventListener("touchend", (e) => {
       if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
       if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
     });
-    // lightbox
     const lb = $("#lightbox"), lbImg = $("#lbImg");
-    const open = () => {
-      lbImg.src = gImg.src; lbImg.alt = gImg.alt;
-      if (lb.showModal) lb.showModal(); else window.open(gImg.src, "_blank");
-    };
+    const open = () => { lbImg.src = gImg.src; lbImg.alt = gImg.alt; if (lb.showModal) lb.showModal(); };
     gImg.addEventListener("click", open);
     $("#gZoom").addEventListener("click", open);
     $("#lbClose").addEventListener("click", () => lb.close());

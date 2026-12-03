@@ -58,6 +58,7 @@
     <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></symbol>
     <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
   </svg>
 
@@ -213,6 +214,21 @@
             </ul>
           </article>
         </div>
+        <div class="leo-skills reveal">
+          <div class="leo-skills-head">
+            <span class="badge badge-personal">Personal Project</span>
+            <h3>Also applied while building Leo</h3>
+            <p>Techniques and tools I implemented in my own DBA workbench. <a href="#leo" class="text-link">See the screens <svg class="ic"><use href="#i-arrow"/></svg></a></p>
+          </div>
+          <div class="ls-grid">
+            <div><h4>Replication &amp; HA</h4><ul class="chips chips-sm"><li>GTID / binlog</li><li>WAL &amp; replication slots</li><li>Logical replication</li><li>Failover &amp; DR</li></ul></div>
+            <div><h4>Backup &amp; Recovery</h4><ul class="chips chips-sm"><li>mydumper / myloader</li><li>Point-in-time recovery</li><li>Backup verification</li><li>RPO / RTO</li></ul></div>
+            <div><h4>Performance</h4><ul class="chips chips-sm"><li>performance_schema</li><li>EXPLAIN plans</li><li>Index tuning</li><li>Slow query log</li><li>Deadlocks</li></ul></div>
+            <div><h4>Schema &amp; Data Modeling</h4><ul class="chips chips-sm"><li>ER design</li><li>DDL generation</li><li>Schema &amp; data compare</li><li>Drift detection</li></ul></div>
+            <div><h4>Release &amp; CI/CD</h4><ul class="chips chips-sm"><li>Flyway</li><li>Liquibase</li><li>Jenkins</li><li>GitHub Actions</li><li>Rollback scripts</li></ul></div>
+            <div><h4>Infrastructure</h4><ul class="chips chips-sm"><li>Terraform</li><li>CloudFormation</li><li>Ansible</li><li>AWS RDS &amp; Aurora</li></ul></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -251,7 +267,7 @@
         <header class="section-head reveal">
           <span class="section-tag">04 · Projects</span>
           <h2 class="section-title">Projects</h2>
-          <p class="section-sub">Professional projects I have supported as a Database Administrator, and a tool I built on my own.</p>
+          <p class="section-sub">Professional projects I have supported as a Database Administrator, and Leo, a DBA workbench I built on my own.</p>
         </header>
 
         <div class="projects-grid">
@@ -298,61 +314,63 @@
           </article>
         </div>
 
-        <h3 class="sub-head reveal"><span class="badge badge-personal">Personal Project</span> Built independently, outside professional work</h3>
-        <article class="feature-card reveal">
-          <figure class="feature-media">
-            <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">leo — main menu</span></div>
-            <picture>
-              <source srcset="leo-modules.webp" type="image/webp">
-              <img src="leo-modules.jpg" alt="Leo app main menu showing modules such as SQL Workspace, Performance, Backup and Restore, Compare and Sync, and Release and Deploy" width="1076" height="1120" loading="lazy" decoding="async">
-            </picture>
-          </figure>
-          <div class="feature-body">
-            <div class="feature-title">
-              <h3>Leo</h3>
-              <span class="pill-wip">Self-hosted · runs locally</span>
+        <h3 class="sub-head reveal"><span class="badge badge-personal">Personal Project</span> Designed and built independently, outside professional work</h3>
+
+        <article class="leo reveal" id="leo">
+          <div class="leo-intro">
+            <div class="leo-copy">
+              <div class="feature-title">
+                <h3>Leo</h3>
+                <span class="pill-wip">Self-hosted · runs locally</span>
+              </div>
+              <p class="project-sub">One DBA workbench for MySQL <em>and</em> PostgreSQL</p>
+              <p class="feature-desc">
+                Leo brings everyday DBA work into one application: query, model, tune, monitor, replicate, migrate, deploy and roll back.
+                Switch the engine at the top of the screen and every tool adapts to that engine's own internals.
+              </p>
+              <ul class="chips chips-sm"><li>14 modules</li><li>110 tools</li><li>React + TypeScript</li><li>MySQL</li><li>PostgreSQL</li><li>AWS RDS</li></ul>
             </div>
-            <p class="project-sub">Database backup, compare &amp; deploy platform</p>
-            <p class="feature-desc">
-              A web application I designed and built to bring everyday DBA work into one place: connect MySQL and PostgreSQL
-              servers, back them up, compare environments and promote changes, with performance and monitoring tools alongside.
-            </p>
-            <div class="feature-modules">
-              <div><h4><svg class="ic"><use href="#i-refresh"/></svg> Backup &amp; Recovery</h4><p>Parallel mydumper/myloader backups, schedules &amp; retention, backup verification, point-in-time recovery, binlog viewer</p></div>
-              <div><h4><svg class="ic"><use href="#i-arrow"/></svg> Compare &amp; Deploy</h4><p>Schema compare, data compare, drift detection, database migration, CI/CD deployments with approvals and generated rollback scripts</p></div>
-              <div><h4><svg class="ic"><use href="#i-gauge"/></svg> Performance</h4><p>Performance tuning, index manager, slow query log analyzer, SQL editor</p></div>
-              <div><h4><svg class="ic"><use href="#i-pulse"/></svg> Monitoring &amp; Incidents</h4><p>Health checks &amp; alerts, replication &amp; HA, SLOs &amp; uptime, incident console</p></div>
+            <figure class="engine-switch">
+              <img src="leo-engines.webp" alt="Leo engine switcher listing MySQL and PostgreSQL" width="640" height="250" loading="lazy" decoding="async">
+              <figcaption>One switch, two engines</figcaption>
+            </figure>
+          </div>
+
+          <div class="engines">
+            <div class="engine-col">
+              <h4><span class="eng-dot my"></span> On MySQL, Leo works with</h4>
+              <ul><li>GTID &amp; binary log replication</li><li>performance_schema metrics</li><li>mydumper / myloader parallel backups</li><li>InnoDB Cluster, failover &amp; DR</li></ul>
             </div>
-            <ul class="chips chips-sm"><li>MySQL</li><li>PostgreSQL</li><li>AWS RDS</li><li>14 modules · 110 menu items</li></ul>
+            <div class="engine-col">
+              <h4><span class="eng-dot pg"></span> On PostgreSQL, Leo works with</h4>
+              <ul><li>WAL streaming &amp; archiving</li><li>Replication slots</li><li>Publications, subscriptions &amp; pglogical</li><li>Logical replication &amp; standby lag</li></ul>
+            </div>
+          </div>
+
+          <div class="gallery" id="leo-screens">
+            <div class="g-list" role="tablist" aria-label="Leo screens" aria-orientation="vertical"></div>
+            <div class="g-main">
+              <figure class="g-stage">
+                <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                  <span class="term-title" id="gTitle">leo</span>
+                  <span class="eng-badge" id="gEngine"></span>
+                  <button class="g-zoom" id="gZoom" type="button" aria-label="View screenshot full size"><svg class="ic"><use href="#i-expand"/></svg></button></div>
+                <div class="g-frame">
+                  <img id="gImg" src="leo-table-designer.webp" alt="" width="1600" height="866" decoding="async">
+                </div>
+              </figure>
+              <div class="g-caption">
+                <div class="g-count" id="gCount">01 / 10</div>
+                <div><h4 id="gName"></h4><p id="gText"></p></div>
+                <div class="g-arrows">
+                  <button class="g-nav" id="gPrev" type="button" aria-label="Previous screen"><svg class="ic"><use href="#i-arrow"/></svg></button>
+                  <button class="g-nav" id="gNext" type="button" aria-label="Next screen"><svg class="ic"><use href="#i-arrow"/></svg></button>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
-
-        <div class="gallery reveal" id="leo-screens">
-          <div class="gallery-head">
-            <h3>Inside Leo</h3>
-            <p>Real screens from the app, running against a local MySQL test server. Click to enlarge.</p>
-          </div>
-          <div class="gallery-tabs" role="tablist" aria-label="Leo screens">
-            <button role="tab" class="g-tab active" aria-selected="true" data-i="0">SQL Editor</button>
-            <button role="tab" class="g-tab" aria-selected="false" data-i="1">Performance Tuning</button>
-            <button role="tab" class="g-tab" aria-selected="false" data-i="2">Monitoring &amp; Alerts</button>
-            <button role="tab" class="g-tab" aria-selected="false" data-i="3">Replication &amp; HA</button>
-            <button role="tab" class="g-tab" aria-selected="false" data-i="4">CI/CD Deployment</button>
-            <button role="tab" class="g-tab" aria-selected="false" data-i="5">Rollback Scripts</button>
-            <button role="tab" class="g-tab" aria-selected="false" data-i="6">Database Migration</button>
-            <button role="tab" class="g-tab" aria-selected="false" data-i="7">Backup</button>
-          </div>
-          <figure class="g-stage">
-            <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title" id="gTitle">leo — SQL Editor</span>
-              <button class="g-zoom" id="gZoom" type="button" aria-label="View screenshot full size">⤢</button></div>
-            <div class="g-frame">
-              <button class="g-nav prev" id="gPrev" type="button" aria-label="Previous screen">‹</button>
-              <img id="gImg" src="leo-sql-editor.webp" alt="Leo SQL Editor with a query listing the largest tables" width="1316" height="853" loading="lazy" decoding="async">
-              <button class="g-nav next" id="gNext" type="button" aria-label="Next screen">›</button>
-            </div>
-            <figcaption id="gCap"></figcaption>
-          </figure>
-        </div>
+        <p class="note reveal">Screens captured from Leo running on local MySQL and PostgreSQL test servers. Sample schema and SQL are for demonstration.</p>
         <dialog class="lightbox" id="lightbox" aria-label="Screenshot full size">
           <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
           <img id="lbImg" src="" alt="">
