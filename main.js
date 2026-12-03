@@ -138,6 +138,62 @@
     });
   });
 
+
+  /* ---------- Leo screen gallery ---------- */
+  const gImg = $("#gImg");
+  if (gImg) {
+    const screens = [
+      ["leo-sql-editor.webp", "SQL Editor", "Multi-tab SQL editor with schema browser, table relationship groups (parent, child, master, orphan), formatting and row limits.", "Leo SQL Editor with a query listing the largest tables"],
+      ["leo-performance.webp", "Performance Tuning", "Live DB load (AAS), queries/sec, rows read and buffer pool hit ratio from performance_schema, plus query optimizer, index tuning and deadlock views.", "Leo Performance Tuning dashboard"],
+      ["leo-monitoring.webp", "Monitoring & Alerts", "Fleet health score, response time, throughput, connection usage and availability, with alerts, alarms and per-server health cards.", "Leo Monitoring and Alerts dashboard"],
+      ["leo-replication.webp", "Replication & HA", "Replication health score, replica lag, GTID and binlog status, topology view, and guided fixes, with failover and DR tabs.", "Leo Replication and High Availability screen"],
+      ["leo-deploy.webp", "CI/CD Deployment", "Step-by-step schema deployment: choose target, review scope, then deploy, with dry run, parallel schemas and auto-rollback options.", "Leo Run Deployment wizard"],
+      ["leo-rollback.webp", "Rollback Scripts", "Generates the matching undo script for a change set, e.g. ADD COLUMN becomes DROP COLUMN, in reverse order.", "Leo Rollback Script Generator with sample SQL and generated rollback"],
+      ["leo-migration.webp", "Database Migration", "Copy schema, data and users from a source to a target database, with pre-checks, post-verification and environment presets.", "Leo Database Migration screen"],
+      ["leo-backup.webp", "Backup", "Parallel backups with thread control, destination and free-space checks, and RDS-safe locking.", "Leo Backup screen"]
+    ];
+    const tabs = $$(".g-tab"), cap = $("#gCap"), title = $("#gTitle");
+    // preload neighbours lazily after first view
+    let cur = 0;
+    function show(i) {
+      cur = (i + screens.length) % screens.length;
+      const [src, name, text, alt] = screens[cur];
+      gImg.classList.add("fading");
+      const pre = new Image();
+      pre.onload = () => { gImg.src = src; gImg.alt = alt; gImg.classList.remove("fading"); };
+      pre.src = src;
+      title.textContent = "leo — " + name;
+      cap.innerHTML = "<strong>" + name + ".</strong> " + text;
+      tabs.forEach((t, k) => { t.classList.toggle("active", k === cur); t.setAttribute("aria-selected", String(k === cur)); });
+      tabs[cur].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    }
+    cap.innerHTML = "<strong>" + screens[0][1] + ".</strong> " + screens[0][2];
+    tabs.forEach((t) => t.addEventListener("click", () => show(+t.dataset.i)));
+    $("#gPrev").addEventListener("click", () => show(cur - 1));
+    $("#gNext").addEventListener("click", () => show(cur + 1));
+    $("#leo-screens").addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") show(cur + 1);
+      if (e.key === "ArrowLeft") show(cur - 1);
+    });
+    // swipe on touch
+    let sx = null;
+    gImg.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    gImg.addEventListener("touchend", (e) => {
+      if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    });
+    // lightbox
+    const lb = $("#lightbox"), lbImg = $("#lbImg");
+    const open = () => {
+      lbImg.src = gImg.src; lbImg.alt = gImg.alt;
+      if (lb.showModal) lb.showModal(); else window.open(gImg.src, "_blank");
+    };
+    gImg.addEventListener("click", open);
+    $("#gZoom").addEventListener("click", open);
+    $("#lbClose").addEventListener("click", () => lb.close());
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+  }
+
   /* ---------- Footer year ---------- */
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();

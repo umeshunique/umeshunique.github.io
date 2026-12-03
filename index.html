@@ -319,13 +319,44 @@
             </p>
             <div class="feature-modules">
               <div><h4><svg class="ic"><use href="#i-refresh"/></svg> Backup &amp; Recovery</h4><p>Parallel mydumper/myloader backups, schedules &amp; retention, backup verification, point-in-time recovery, binlog viewer</p></div>
-              <div><h4><svg class="ic"><use href="#i-arrow"/></svg> Compare &amp; Deploy</h4><p>Schema compare, data compare, drift detection, Git-based pull requests and deployments with approvals</p></div>
+              <div><h4><svg class="ic"><use href="#i-arrow"/></svg> Compare &amp; Deploy</h4><p>Schema compare, data compare, drift detection, database migration, CI/CD deployments with approvals and generated rollback scripts</p></div>
               <div><h4><svg class="ic"><use href="#i-gauge"/></svg> Performance</h4><p>Performance tuning, index manager, slow query log analyzer, SQL editor</p></div>
-              <div><h4><svg class="ic"><use href="#i-pulse"/></svg> Monitoring &amp; Incidents</h4><p>Health checks &amp; alerts, SLOs &amp; uptime, incident console, postmortems</p></div>
+              <div><h4><svg class="ic"><use href="#i-pulse"/></svg> Monitoring &amp; Incidents</h4><p>Health checks &amp; alerts, replication &amp; HA, SLOs &amp; uptime, incident console</p></div>
             </div>
             <ul class="chips chips-sm"><li>MySQL</li><li>PostgreSQL</li><li>AWS RDS</li><li>14 modules · 110 menu items</li></ul>
           </div>
         </article>
+
+        <div class="gallery reveal" id="leo-screens">
+          <div class="gallery-head">
+            <h3>Inside Leo</h3>
+            <p>Real screens from the app, running against a local MySQL test server. Click to enlarge.</p>
+          </div>
+          <div class="gallery-tabs" role="tablist" aria-label="Leo screens">
+            <button role="tab" class="g-tab active" aria-selected="true" data-i="0">SQL Editor</button>
+            <button role="tab" class="g-tab" aria-selected="false" data-i="1">Performance Tuning</button>
+            <button role="tab" class="g-tab" aria-selected="false" data-i="2">Monitoring &amp; Alerts</button>
+            <button role="tab" class="g-tab" aria-selected="false" data-i="3">Replication &amp; HA</button>
+            <button role="tab" class="g-tab" aria-selected="false" data-i="4">CI/CD Deployment</button>
+            <button role="tab" class="g-tab" aria-selected="false" data-i="5">Rollback Scripts</button>
+            <button role="tab" class="g-tab" aria-selected="false" data-i="6">Database Migration</button>
+            <button role="tab" class="g-tab" aria-selected="false" data-i="7">Backup</button>
+          </div>
+          <figure class="g-stage">
+            <div class="window-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title" id="gTitle">leo — SQL Editor</span>
+              <button class="g-zoom" id="gZoom" type="button" aria-label="View screenshot full size">⤢</button></div>
+            <div class="g-frame">
+              <button class="g-nav prev" id="gPrev" type="button" aria-label="Previous screen">‹</button>
+              <img id="gImg" src="leo-sql-editor.webp" alt="Leo SQL Editor with a query listing the largest tables" width="1316" height="853" loading="lazy" decoding="async">
+              <button class="g-nav next" id="gNext" type="button" aria-label="Next screen">›</button>
+            </div>
+            <figcaption id="gCap"></figcaption>
+          </figure>
+        </div>
+        <dialog class="lightbox" id="lightbox" aria-label="Screenshot full size">
+          <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
+          <img id="lbImg" src="" alt="">
+        </dialog>
       </div>
     </section>
 
