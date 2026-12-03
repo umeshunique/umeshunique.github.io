@@ -243,7 +243,7 @@
     window.addEventListener("load", () => screens.forEach((s) => { const im = new Image(); im.src = s.src; }));
     const eng = $("#gEngine"), nm = $("#gName"), tx = $("#gText"), pts = $("#gPoints"), sk = $("#gSkills"),
           cnt = $("#gCount"), url = $("#gUrl"), prog = $("#gProg"), play = $("#gPlay"),
-          zoomWrap = $("#gZoomWrap"), hsBox = $("#hsBox"), hsNum = $("#hsNum"), hsTip = $("#hsTip");
+          zoomWrap = $("#gZoomWrap"), hsBox = $("#hsBox"), hsTip = $("#hsTip");
     let cur = 0, step = 0;
     const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
@@ -254,7 +254,6 @@
       step = k;
       const [x, y, w, hh, label] = h;
       hsBox.style.left = x + "%"; hsBox.style.top = y + "%"; hsBox.style.width = w + "%"; hsBox.style.height = hh + "%";
-      hsNum.textContent = k + 1;
       hsBox.classList.remove("pulse"); void hsBox.offsetWidth; hsBox.classList.add("pulse");
       const scale = reduce ? 1 : (w > 70 ? 1.03 : w > 45 ? 1.07 : 1.12);
       zoomWrap.style.transformOrigin = (x + w / 2) + "% " + (y + hh / 2) + "%";
@@ -357,10 +356,10 @@
     const items = slides.map((sl, i) => {
       const li = document.createElement("li");
       li.innerHTML = '<button type="button"><span>' + String(i + 1).padStart(2, "0") + "</span>" + sl[1] + "</button>";
-      li.firstChild.addEventListener("click", () => { go(i); actPlay = false; restart(); });
+      li.firstChild.addEventListener("click", () => go(i));
       list.appendChild(li); return li;
     });
-    let ai = 0, actPlay = !reduce, actTimer = null, actOff = true;
+    let ai = 0, actPlay = true, actTimer = null, actOff = true;
     const ADUR = 5200;
     function restart() {
       clearTimeout(actTimer);
@@ -383,8 +382,6 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((en) => { actOff = !en[0].isIntersecting; restart(); }, { threshold: 0.3 }).observe($("#act"));
     } else actOff = false;
-    $(".act-stage").addEventListener("mouseenter", () => { actOff = true; restart(); });
-    $(".act-stage").addEventListener("mouseleave", () => { actOff = false; restart(); });
     go(0);
   }
 

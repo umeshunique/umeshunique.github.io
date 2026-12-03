@@ -883,3 +883,13 @@ img, video { max-width: 100%; }
 .modules-tile li { padding: 9px 11px; font-size: 0.76rem; line-height: 1.4; }
 .modules-tile b { font-size: 0.84rem; }
 @media (max-width: 640px) { .modules-tile ul { grid-template-columns: 1fr; } }
+
+/* "The DBA work I do, animated": whole animation + caption fits the screen, caption no longer covers it */
+.act { align-items: start; }
+.act-stage { aspect-ratio: auto; width: 100%; max-width: calc((100vh - 230px) * 1.6); justify-self: center; display: flex; flex-direction: column; }
+.act-stage img { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; }
+.act-cap { position: relative; padding: 14px 22px 18px; background: var(--surface); border-top: 1px solid var(--border); }
+.act-cap h3 { font-size: clamp(1.1rem, 1.8vw, 1.4rem); }
+.act-cap p { font-size: 0.92rem; }
+.act-list { max-height: calc(100vh - 110px); overflow-y: auto; }
+@media (max-width: 1024px) { .act-stage { max-width: 100%; } .act-list { max-height: none; } }
