@@ -791,3 +791,17 @@ a.contact-val:hover { color: var(--accent); }
 @media (max-width: 760px) {
   .tile-anim figcaption { position: static; padding: 14px 18px 16px; background: var(--bg); border-top: 1px solid var(--border); }
 }
+
+/* v5 — one fluid width for every section so content fills phones, laptops and big monitors evenly */
+:root { --gutter: clamp(16px, 4vw, 64px); }
+.container, .container-wide { width: min(1440px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+html, body { max-width: 100%; overflow-x: clip; }
+img, video { max-width: 100%; }
+.hero-visual { max-width: 460px; width: 100%; }
+@media (min-width: 1600px) {
+  body { font-size: 17px; }
+  .hero-visual { max-width: 520px; }
+}
+@media (max-width: 1024px) { .hero-visual { max-width: 400px; } }
+@media (max-width: 640px) { .hero-visual { max-width: 340px; width: 100%; } }
+.photo-card .photo-img img { transform: scale(1.03); }
