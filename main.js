@@ -385,6 +385,31 @@
     go(0);
   }
 
+  /* ---------- Resume preview ----------
+     Desktop: show the PDF in a pop-up viewer.
+     Phones / browsers without a built-in PDF viewer: open it in a new tab. */
+  const rModal = document.getElementById("resumeModal");
+  if (rModal) {
+    const frame = rModal.querySelector(".rm-frame");
+    const canInline = () =>
+      typeof rModal.showModal === "function" &&
+      navigator.pdfViewerEnabled !== false &&
+      !window.matchMedia("(max-width: 760px), (pointer: coarse)").matches;
+    document.querySelectorAll(".resume-preview").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (!canInline()) return; // let the link open the PDF in a new tab
+        e.preventDefault();
+        if (!frame.getAttribute("src")) frame.setAttribute("src", link.getAttribute("href") + "#view=FitH");
+        rModal.showModal();
+        document.body.style.overflow = "hidden";
+      });
+    });
+    const closeR = () => rModal.close();
+    rModal.querySelector(".rm-close").addEventListener("click", closeR);
+    rModal.addEventListener("click", (e) => { if (e.target === rModal) closeR(); });
+    rModal.addEventListener("close", () => { document.body.style.overflow = ""; });
+  }
+
   /* ---------- Footer year ---------- */
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
