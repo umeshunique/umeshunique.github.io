@@ -817,7 +817,7 @@ img, video { max-width: 100%; }
 @media (max-width: 1100px) and (min-width: 861px) { .logo-sub { display: none; } .nav-link { padding: 8px 10px; } }
 .logo-name { white-space: nowrap; }
 @media (max-width: 1100px) and (min-width: 861px) {
-  .nav-menu li:nth-child(1), .nav-menu li:nth-child(6) { display: none; }
+  .nav-menu li:nth-child(1), .nav-menu li:nth-child(5), .nav-menu li:nth-child(7) { display: none; }
   .nav-cta-item { margin-left: 4px; }
 }
 /* Name in the header appears only after the big hero heading scrolls away (no duplicate on screen) */
@@ -934,3 +934,10 @@ img, video { max-width: 100%; }
 .award-text h3 { margin: 8px 0 10px; font-size: 1.25rem; }
 .award-text p { color: var(--text-muted); line-height: 1.65; margin: 0 0 14px; }
 @media (max-width: 860px) { .award-card { grid-template-columns: 1fr; padding: 16px; } }
+
+/* approach principles + roles open to */
+.principle p { color: var(--text-muted); line-height: 1.6; margin: 12px 0 14px; font-size: 0.95rem; }
+.principle .pr-proof { display: block; font-family: var(--mono); font-size: 0.78rem; color: var(--accent); border-top: 1px solid var(--border); padding-top: 12px; line-height: 1.5; }
+.roles-open { display: grid; justify-items: center; gap: 12px; margin: 0 auto 30px; text-align: center; }
+.roles-open .ro-label { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 0.82rem; color: var(--text-muted); }
+.roles-open .chips { justify-content: center; }
