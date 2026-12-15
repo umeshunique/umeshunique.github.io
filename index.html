@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
 
   <script type="application/ld+json">
   {
@@ -35,6 +35,8 @@
     "telephone": "+91-9949385701",
     "url": "https://umeshunique.github.io/",
     "sameAs": ["https://linkedin.com/in/umesh003", "https://github.com/umeshunique"],
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Anurag Group of Institutions" },
+    "award": "Certificate of Recognition, Voltuswave Technologies",
     "knowsAbout": ["PostgreSQL", "MySQL", "Amazon Aurora", "Amazon RDS", "AWS DMS", "Performance Tuning", "High Availability", "Backup and Disaster Recovery", "Database CI/CD", "Terraform", "Ansible", "Data Modeling"]
   }
   </script>
@@ -93,6 +95,7 @@
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#approach" class="nav-link">Approach</a></li>
         <li><a href="#projects" class="nav-link">Projects</a></li>
         <li><a href="#leo" class="nav-link">Leo</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
@@ -163,8 +166,8 @@
           <span class="kpi-sub">Supported the go-live of a 7-module logistics ERP</span>
         </div>
         <div class="kpi reveal">
-          <span class="kpi-num"><span data-count="4">4</span></span><span class="kpi-lbl">environments, one Git flow</span>
-          <span class="kpi-sub">Built UniqueHub, a database CI/CD platform promoting changes Local → Dev → QA → Production</span>
+          <span class="kpi-num"><span data-count="4">4</span></span><span class="kpi-lbl">stage database CI/CD pipeline</span>
+          <span class="kpi-sub">UniqueHub: pull-request-driven promotion Local → Dev → QA → Production, with drift detection and rollback</span>
         </div>
         <div class="kpi reveal">
           <span class="kpi-num">HA/DR</span><span class="kpi-lbl">validated by DR drills</span>
@@ -436,11 +439,54 @@
       </div>
     </section>
 
-    <!-- ================= PROJECTS ================= -->
-    <section class="section section-alt" id="projects">
+    <!-- ================= APPROACH ================= -->
+    <section class="section section-alt" id="approach">
       <div class="container">
         <header class="section-head reveal">
-          <span class="section-tag">05 · Projects</span>
+          <span class="section-tag">05 · Approach</span>
+          <h2 class="section-title">How I run production databases</h2>
+          <p class="section-sub">The habits I bring to a Lead DBA role, and where each one shows up in my work.</p>
+        </header>
+        <div class="skills-grid principles">
+          <article class="skill-card principle reveal">
+            <div class="skill-head"><div class="skill-icon"><svg class="ic"><use href="#i-gauge"/></svg></div><h3>Measure before tuning</h3></div>
+            <p>Start from evidence: EXPLAIN ANALYZE, pg_stat_statements, Performance Schema and slow query logs, then fix with the right index, partition or rewrite.</p>
+            <span class="pr-proof">WorldZone pre-go-live tuning: zero critical post-go-live defects</span>
+          </article>
+          <article class="skill-card principle reveal">
+            <div class="skill-head"><div class="skill-icon"><svg class="ic"><use href="#i-refresh"/></svg></div><h3>Every change is reviewed and reversible</h3></div>
+            <p>Schema changes go through pull requests, are promoted environment by environment, and ship with a rollback script and drift checks.</p>
+            <span class="pr-proof">UniqueHub: Local → Dev → QA → Production with GitHub Actions</span>
+          </article>
+          <article class="skill-card principle reveal">
+            <div class="skill-head"><div class="skill-icon"><svg class="ic"><use href="#i-life"/></svg></div><h3>A backup counts once it restores</h3></div>
+            <p>Automated backups, snapshots and PITR are verified with routine test restores, not assumed to work.</p>
+            <span class="pr-proof">pgBackRest, XtraBackup, pg_dump and mysqldump with restore validation</span>
+          </article>
+          <article class="skill-card principle reveal">
+            <div class="skill-head"><div class="skill-icon"><svg class="ic"><use href="#i-shield"/></svg></div><h3>DR is rehearsed, not hoped for</h3></div>
+            <p>Multi-AZ, read replicas, automated failover and cross-region snapshot copies, with RTO / RPO targets, runbooks and DR drills.</p>
+            <span class="pr-proof">WeHouse: Multi-AZ Aurora with PITR and cross-region copies</span>
+          </article>
+          <article class="skill-card principle reveal">
+            <div class="skill-head"><div class="skill-icon"><svg class="ic"><use href="#i-truck"/></svg></div><h3>Migrations with a way back</h3></div>
+            <p>AWS DMS full load + CDC, table mappings and data validation, with a planned cutover and a rollback plan before go-live.</p>
+            <span class="pr-proof">WorldZone: migration to RDS / Aurora MySQL with read replicas for reporting</span>
+          </article>
+          <article class="skill-card principle reveal">
+            <div class="skill-head"><div class="skill-icon"><svg class="ic"><use href="#i-users"/></svg></div><h3>Infrastructure as code, team as reviewers</h3></div>
+            <p>Provisioning with Terraform and Ansible, least-privilege access and audit logging by default, and design and code reviews that grow the team.</p>
+            <span class="pr-proof">Led reviews and mentored the team across 6 products</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-tag">06 · Projects</span>
           <h2 class="section-title">Products I designed and run</h2>
           <p class="section-sub">Enterprise SaaS products at Voltuswave where I owned the database, from the first ER diagram to production.</p>
         </header>
@@ -501,7 +547,7 @@
       <div class="container container-wide">
         <header class="leo-head reveal">
           <div class="leo-copy">
-            <span class="section-tag">06 · Personal project</span>
+            <span class="section-tag">07 · Personal project</span>
             <div class="feature-title">
               <h2 class="section-title">Leo</h2>
               <span class="pill-wip">self-hosted DBA workbench</span>
@@ -599,10 +645,14 @@
     <section class="section section-alt" id="contact">
       <div class="container">
         <header class="section-head center reveal">
-          <span class="section-tag">07 · Contact</span>
+          <span class="section-tag">08 · Contact</span>
           <h2 class="section-title">Let's Work Together</h2>
           <p class="section-sub">Hiring a Lead DBA, PostgreSQL / MySQL DBA or cloud database engineer? I'd be glad to talk.</p>
         </header>
+        <div class="roles-open reveal">
+          <span class="ro-label"><span class="status-dot"></span> Immediate joiner · Roles I'm open to</span>
+          <ul class="chips"><li>Lead Database Administrator</li><li>Senior PostgreSQL DBA</li><li>Senior MySQL DBA</li><li>Cloud DBA (AWS Aurora / RDS)</li><li>Database Reliability Engineer</li><li>Database DevOps Engineer</li></ul>
+        </div>
         <div class="contact-grid">
           <div class="contact-card reveal">
             <div class="contact-ic"><svg class="ic"><use href="#i-mail"/></svg></div>
@@ -670,6 +720,6 @@
   <button class="to-top" id="toTop" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="main.js?v=17" defer></script>
+  <script src="main.js?v=18" defer></script>
 </body>
 </html>
