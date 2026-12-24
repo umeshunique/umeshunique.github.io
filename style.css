@@ -922,8 +922,8 @@ img, video { max-width: 100%; }
 
 /* two-step role ladder + full-width Leo card under 6 product cards */
 @media (min-width: 761px) {
-  .ladder.ladder-2 { grid-template-columns: repeat(2, 1fr); }
-  .ladder.ladder-2::before { right: 50%; }
+  .ladder.ladder-2 { grid-template-columns: repeat(3, 1fr); }
+  .ladder.ladder-2::before { right: 33.333%; }
 }
 @media (min-width: 1025px) { .projects-grid .project-cta { grid-column: 1 / -1; } }
 
