@@ -11,7 +11,7 @@ index.html                       # All page content
 style.css                        # Theme, layout, responsive rules
 main.js                          # Menu, scroll spy, animations, resume + copy-email
 favicon.svg, umesh-profile.*, leo-*.webp      # Images and Leo screenshots
-Umesh_Kumar_Vangari_Resume.pdf   # Resume (header links back to https://umeshunique.github.io)
+Umesh_Kumar_Vangari_Resume.pdf   # Latest resume (header links back to https://umeshunique.github.io)
 robots.txt, sitemap.xml, .nojekyll
 ```
 
