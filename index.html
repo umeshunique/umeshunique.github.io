@@ -272,7 +272,7 @@
         <header class="section-head reveal">
           <span class="section-tag">03 · Skills</span>
           <h2 class="section-title">Technical Skills</h2>
-          <p class="section-sub">What I run in production every day, and what I have built and failover-tested in my own lab.</p>
+          <p class="section-sub">Database platforms, architecture, reliability, cloud, automation and security skills from my current resume.</p>
         </header>
 
         <div class="skill-switch reveal" role="tablist" aria-label="Skill groups">
@@ -283,35 +283,35 @@
         <div class="skills-grid" data-panel="prod">
           <article class="skill-card reveal">
             <div class="skill-head"><div class="skill-icon"><svg class="ic"><use href="#i-db"/></svg></div><h3>Databases</h3></div>
-            <ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>Aurora PostgreSQL</li><li>Aurora MySQL</li><li>Amazon RDS</li><li>Multi-AZ</li><li>Read replicas</li><li>RDS Proxy</li><li>Blue/Green Deployments</li><li>Parameter groups</li><li>EC2</li><li>S3</li><li>IAM</li><li>VPC</li><li>KMS</li></ul>
+            <ul class="chips"><li>PostgreSQL</li><li>MySQL</li><li>Amazon Aurora PostgreSQL &amp; MySQL</li><li>Amazon RDS</li><li>On-premises databases</li><li>OLTP</li><li>Aurora clusters &amp; shared storage</li><li>Multi-AZ &amp; Multi-AZ DB clusters</li><li>Read replicas</li><li>Writer, reader &amp; custom endpoints</li><li>Aurora Global Database</li><li>RDS Proxy</li><li>Blue/Green deployments</li><li>Parameter &amp; option groups</li><li>DMS full load &amp; CDC</li><li>Schema Conversion Tool (SCT)</li><li>CloudWatch &amp; Enhanced Monitoring</li><li>IAM authentication</li><li>KMS &amp; Secrets Manager</li><li>EC2, S3, VPC, SNS &amp; AWS Backup</li></ul>
           </article>
           <article class="skill-card reveal">
             <div class="skill-head"><div class="skill-icon pg"><svg class="ic"><use href="#i-db"/></svg></div><h3>PostgreSQL</h3></div>
-            <ul class="chips"><li>pg_stat_statements</li><li>MVCC &amp; WAL</li><li>pg_stat_activity</li><li>pg_locks</li><li>EXPLAIN ANALYZE</li><li>auto_explain</li><li>pgBadger</li><li>pg_repack</li><li>pgstattuple</li><li>VACUUM / ANALYZE</li><li>Autovacuum tuning</li><li>B-tree / GIN / partial indexes</li><li>Declarative partitioning</li><li>PgBouncer</li><li>Streaming replication</li><li>Logical replication</li><li>Patroni</li><li>pgBackRest</li><li>pg_basebackup</li><li>PITR</li><li>pg_dump / pg_restore</li><li>PL/pgSQL</li><li>Lock &amp; deadlock analysis</li></ul>
+            <ul class="chips"><li>PostgreSQL server architecture</li><li>Postmaster &amp; backend processes</li><li>Parser, planner/optimizer &amp; executor</li><li>Shared buffers &amp; WAL</li><li>Installation, patching &amp; psql</li><li>shared_buffers, work_mem &amp; effective_cache_size</li><li>MVCC, ACID &amp; isolation levels</li><li>pg_stat_activity &amp; pg_stat_database</li><li>pg_stat_statements &amp; pg_stat_replication</li><li>pg_locks &amp; blocking sessions</li><li>EXPLAIN ANALYZE &amp; BUFFERS</li><li>Query plans, statistics &amp; slow queries</li><li>B-tree, Hash, GIN, GiST, BRIN &amp; SP-GiST</li><li>Unique, composite &amp; partial indexes</li><li>CREATE INDEX CONCURRENTLY</li><li>JSONB &amp; declarative partitioning</li><li>VACUUM, VACUUM FULL &amp; ANALYZE</li><li>Autovacuum, bloat &amp; XID wraparound</li><li>Streaming, physical &amp; logical replication</li><li>Synchronous &amp; asynchronous replication</li><li>Replication slots, WAL sender &amp; receiver</li><li>Patroni, failover &amp; switchover</li><li>pg_dump, pg_dumpall &amp; pg_restore</li><li>pg_basebackup, WAL archiving &amp; PITR</li><li>Backup/restore validation, RPO &amp; RTO</li><li>Roles, privileges &amp; default privileges</li><li>PgBouncer session/transaction pooling</li><li>pg_upgrade &amp; logical migration</li><li>PL/pgSQL, pgBadger &amp; pg_repack</li></ul>
           </article>
           <article class="skill-card reveal">
             <div class="skill-head"><div class="skill-icon my"><svg class="ic"><use href="#i-db"/></svg></div><h3>MySQL</h3></div>
-            <ul class="chips"><li>InnoDB tuning</li><li>Slow query log</li><li>Performance Schema</li><li>sys schema</li><li>pt-query-digest</li><li>pt-online-schema-change</li><li>Binlog replication</li><li>GTID replication</li><li>Percona XtraBackup</li><li>mysqldump</li><li>MySQL Shell</li><li>Stored procedures</li><li>Triggers &amp; events</li></ul>
+            <ul class="chips"><li>MySQL server &amp; connection architecture</li><li>SQL parser, optimizer &amp; executor</li><li>InnoDB &amp; MyISAM</li><li>Buffer pool, redo &amp; undo logs</li><li>Binary log &amp; crash recovery</li><li>Installation, MySQL Shell &amp; configuration</li><li>innodb_buffer_pool_size &amp; max_connections</li><li>Slow query log &amp; long_query_time</li><li>EXPLAIN &amp; EXPLAIN ANALYZE</li><li>Performance Schema &amp; SYS schema</li><li>SHOW ENGINE INNODB STATUS</li><li>Clustered, secondary &amp; composite indexes</li><li>Range &amp; hash partitioning</li><li>Source/replica &amp; read replicas</li><li>Async, semi-sync &amp; GTID replication</li><li>Replication channels &amp; SHOW REPLICA STATUS</li><li>Group Replication &amp; InnoDB Cluster</li><li>MySQL Router, ReplicaSet &amp; failover</li><li>mysqldump &amp; Percona XtraBackup</li><li>Binlog archiving &amp; point-in-time recovery</li><li>CREATE USER, roles, GRANT &amp; REVOKE</li><li>read_only &amp; super_read_only</li><li>Stored procedures, triggers &amp; events</li><li>Major/minor upgrades &amp; compatibility checks</li></ul>
           </article>
           <article class="skill-card reveal">
             <div class="skill-head"><div class="skill-icon"><svg class="ic"><use href="#i-gauge"/></svg></div><h3>Performance Tuning</h3></div>
-            <ul class="chips"><li>Query optimization</li><li>Stored procedure tuning</li><li>Execution plans</li><li>Composite &amp; partial indexes</li><li>Partitioning</li><li>Materialized views</li><li>Online schema changes</li><li>Root cause analysis</li></ul>
+            <ul class="chips"><li>200+ SQL queries &amp; procedures optimized</li><li>Up to 75% performance improvement</li><li>Query optimization &amp; profiling</li><li>EXPLAIN ANALYZE &amp; execution plans</li><li>Index selection &amp; tuning</li><li>Sequential, index &amp; index-only scans</li><li>Query planner, cost &amp; statistics</li><li>Slow-query and wait-event analysis</li><li>Table/index bloat &amp; dead tuples</li><li>Partitioning &amp; materialized views</li><li>Locking, blocking &amp; deadlocks</li><li>Online schema changes</li><li>Root-cause analysis</li></ul>
           </article>
           <article class="skill-card reveal">
             <div class="skill-head"><div class="skill-icon"><svg class="ic"><use href="#i-life"/></svg></div><h3>HA, Backup &amp; DR</h3></div>
-            <ul class="chips"><li>Automated failover</li><li>Multi-AZ</li><li>Aurora Global Database</li><li>Cross-region snapshots</li><li>Aurora cloning</li><li>Backup &amp; restore</li><li>Point-in-time recovery</li><li>Restore validation</li><li>RTO / RPO planning</li><li>DR runbooks &amp; drills</li></ul>
+            <ul class="chips"><li>Automated failover &amp; switchover</li><li>Multi-AZ &amp; cross-region replication</li><li>Aurora Global Database</li><li>Physical, logical, full &amp; incremental backups</li><li>pg_dump, pg_restore &amp; pg_basebackup</li><li>Percona XtraBackup &amp; mysqldump</li><li>WAL &amp; binary-log archiving</li><li>Point-in-time recovery</li><li>Backup/restore validation</li><li>RTO below 30 minutes</li><li>RPO below 1 hour</li><li>Recovery runbooks &amp; DR drills</li></ul>
           </article>
           <article class="skill-card reveal">
             <div class="skill-head"><div class="skill-icon"><svg class="ic"><use href="#i-refresh"/></svg></div><h3>Migration</h3></div>
-            <ul class="chips"><li>AWS DMS</li><li>Full load + CDC</li><li>Endpoints &amp; table mappings</li><li>Data validation</li><li>Cross-platform migration</li><li>Schema restructuring</li><li>Cutover &amp; rollback plans</li></ul>
+            <ul class="chips"><li>AWS DMS full load &amp; CDC</li><li>On-premises to RDS/Aurora</li><li>Endpoints &amp; table mappings</li><li>AWS SCT &amp; schema conversion</li><li>Data validation &amp; reconciliation</li><li>PostgreSQL logical-replication migration</li><li>pg_upgrade</li><li>Major/minor version upgrades</li><li>Extension &amp; collation compatibility</li><li>Pre-checks &amp; post-checks</li><li>Cutover, downtime &amp; rollback planning</li></ul>
           </article>
           <article class="skill-card reveal">
             <div class="skill-head"><div class="skill-icon"><svg class="ic"><use href="#i-pulse"/></svg></div><h3>Monitoring</h3></div>
-            <ul class="chips"><li>CloudWatch</li><li>Logs Insights</li><li>Performance Insights</li><li>Enhanced Monitoring</li><li>Aurora Advanced Auditing</li><li>PMM</li><li>Prometheus</li><li>Grafana</li><li>SNS alerts</li></ul>
+            <ul class="chips"><li>CloudWatch &amp; Logs Insights</li><li>Performance Insights</li><li>Enhanced Monitoring</li><li>pg_stat_activity &amp; pg_stat_statements</li><li>pg_stat_replication &amp; pg_stat_database</li><li>pg_stat_user_tables &amp; indexes</li><li>Replication lag &amp; connection utilization</li><li>MySQL PROCESSLIST &amp; INFORMATION_SCHEMA</li><li>Performance Schema &amp; SYS schema</li><li>CPU, memory &amp; disk I/O</li><li>PMM, Prometheus &amp; Grafana</li><li>pgBadger &amp; SNS alerts</li><li>Capacity planning &amp; health checks</li></ul>
           </article>
           <article class="skill-card reveal">
             <div class="skill-head"><div class="skill-icon"><svg class="ic"><use href="#i-rocket"/></svg></div><h3>DevOps &amp; Automation</h3></div>
-            <ul class="chips"><li>Database CI/CD</li><li>GitHub Actions</li><li>Jenkins</li><li>Terraform</li><li>Ansible</li><li>Docker</li><li>Git</li><li>GitHub</li><li>Python</li><li>Bash</li><li>Linux</li><li>Schema drift detection</li><li>Rollback automation</li></ul>
+            <ul class="chips"><li>Git-based database CI/CD</li><li>GitHub Actions &amp; Jenkins</li><li>Version-controlled schema changes</li><li>Pull-request-driven promotion</li><li>Schema drift detection &amp; rollback</li><li>Terraform &amp; Ansible</li><li>Docker</li><li>Linux administration</li><li>Python, Bash &amp; cron</li><li>Automated backup verification</li><li>Least privilege</li><li>SSL/TLS &amp; encryption</li><li>Role-based access control</li><li>Audit logging</li></ul>
           </article>
           <article class="skill-card reveal">
             <div class="skill-head"><div class="skill-icon"><svg class="ic"><use href="#i-sparkle"/></svg></div><h3>AI Tools</h3></div>
@@ -319,7 +319,7 @@
           </article>
           <article class="skill-card reveal">
             <div class="skill-head"><div class="skill-icon"><svg class="ic"><use href="#i-shield"/></svg></div><h3>Data Modeling &amp; Security</h3></div>
-            <ul class="chips"><li>ER/Studio</li><li>dbForge Studio</li><li>Lucidchart</li><li>ERD</li><li>Normalization</li><li>Multi-tenant design</li><li>Metadata-driven design</li><li>RBAC</li><li>Row-level security</li><li>Least privilege</li><li>Encryption at rest &amp; in transit</li><li>Audit logging</li><li>Security hardening</li></ul>
+            <ul class="chips"><li>Data modeling &amp; ER diagrams</li><li>Normalization</li><li>Multi-tenant &amp; metadata-driven design</li><li>JSONB &amp; GIN</li><li>ER/Studio &amp; Lucidchart</li><li>dbForge Studio</li><li>DBeaver, pgAdmin &amp; MySQL Workbench</li><li>Database, schema, role &amp; user design</li><li>GRANT, REVOKE &amp; default privileges</li><li>Read-only &amp; read-write roles</li><li>RBAC &amp; row-level security</li><li>Least privilege</li><li>Encryption at rest &amp; in transit</li><li>SSL/TLS &amp; audit logging</li></ul>
           </article>
           <article class="skill-card skill-wide reveal">
             <div class="skill-head"><div class="skill-icon"><svg class="ic"><use href="#i-users"/></svg></div><h3>Leadership</h3></div>
