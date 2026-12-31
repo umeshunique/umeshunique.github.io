@@ -11,21 +11,22 @@ index.html                       # All page content
 style.css                        # Theme, layout, responsive rules
 main.js                          # Menu, scroll spy, animations, resume + copy-email
 favicon.svg, umesh-profile.*, leo-*.webp      # Images and Leo screenshots
-Umesh_Kumar_Vangari_Resume.pdf   # Latest resume (header links back to https://umeshunique.github.io)
+Umesh_Kumar_Vangari.pdf          # Latest attached resume
+Umesh_Kumar_Vangari_Resume.pdf   # Resume compatibility filename
 robots.txt, sitemap.xml, .nojekyll
 ```
 
 ## 1. Add your resume (required)
 
-Save your resume PDF as exactly:
+Save your resume PDF as:
 
 ```
-Umesh_Kumar_Vangari_Resume.pdf
+Umesh_Kumar_Vangari.pdf
 ```
 
-The "Download Resume" button points to that file. If it's missing, the site shows a polite
+The "Download Resume" and "Preview Resume" buttons point to that file. If it's missing, the site shows a polite
 "please email me" message instead of a broken link. To use a different filename, search-and-replace
-`Umesh_Kumar_Vangari_Resume.pdf` in `index.html`.
+`Umesh_Kumar_Vangari.pdf` in `index.html`.
 
 ## 2. Create the repository
 
